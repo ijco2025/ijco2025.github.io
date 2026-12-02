@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users — IJCO 2025</title>
+<meta name="description" content="IJCO 2025 participants.">
+<meta property="og:title" content="Users — IJCO 2025">
+<meta property="og:description" content="IJCO 2025 participants.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ijco2025.github.io/users.html">
+<link rel="canonical" href="https://ijco2025.github.io/users.html">
+<style>
+:root{
+  --bg:#191c20; --panel:#22262c; --panel2:#1f2329; --line:#3a414a;
+  --text:#e8eaed; --muted:#9aa1ab; --dim:#7d848d; --link:#6ea8e8;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.topbar{background:#14171b;border-bottom:1px solid var(--line)}
+.topbar .wrap{max-width:1200px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;gap:26px}
+.brand{color:var(--text);font-size:21px;font-weight:600;text-decoration:none;letter-spacing:.2px;white-space:nowrap}
+.links{display:flex;gap:24px;align-items:center}
+.links a{color:var(--muted);font-size:14px;text-decoration:none;white-space:nowrap}
+.links a:hover,.links a.on{color:var(--text)}
+.right{margin-left:auto;display:flex;gap:20px;align-items:center;color:#8e959e;font-size:13px;white-space:nowrap}
+.right span{cursor:default}
+.menu-btn{display:none;margin-left:auto;width:46px;height:42px;border:1px solid #3a414a;border-radius:8px;background:#20242a;padding:0;cursor:pointer}
+.menu-btn i{display:block;width:18px;height:2px;background:var(--text);margin:4px auto}
+main.wrap{max-width:1020px;margin:0 auto;padding:18px 20px 34px}
+.chart-card{background:#1b1e23;border-radius:10px;padding:10px 10px 4px}
+.chart-box{width:100%}
+#chart{display:block;width:100%;height:auto;font-family:inherit}
+#chart .grid{stroke:#c9ccd1;stroke-width:1.2;opacity:.78}
+#chart .axis{fill:#b9bdc4;font-size:20px}
+#chart .axis.hi{fill:#aeb3ba;font-weight:700}
+#chart .axis.lo{fill:#8d939b;font-weight:400}
+#chart .tick{stroke:#c9ccd1;stroke-width:1.2;opacity:.78}
+#chart .line{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+#chart .pt{stroke:#12151a;stroke-width:1.4}
+#chart .hit{fill:none;stroke:transparent;stroke-width:15;pointer-events:stroke;cursor:pointer}
+#chart .track{transition:opacity .18s ease,filter .18s ease}
+#chart.has-sel .track:not(.sel){opacity:.12;filter:grayscale(1) blur(1.2px)}
+#chart.has-sel .track.sel{filter:drop-shadow(0 0 4px rgba(255,255,255,.35))}
+#chart .track:hover .line{stroke-width:4.2}
+#tip{pointer-events:none;opacity:0;transition:opacity .12s ease}
+#tip.show{opacity:1}
+#tip .box{fill:#2b3038;stroke:#6b7480;stroke-width:1}
+#tip .pointer{fill:#2b3038;stroke:#6b7480;stroke-width:1}
+#tip text{fill:#dfe3e8;font-size:16px;font-weight:500}
+.legend{display:flex;align-items:center;gap:16px;padding:6px 6px 10px;overflow-x:auto;scrollbar-width:none}
+.legend::-webkit-scrollbar{display:none}
+.legend .items{display:flex;align-items:center;gap:22px;flex:0 0 auto}
+.legend .item{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--dim);font:inherit;font-size:14px;cursor:pointer;padding:3px 0;white-space:nowrap}
+.legend .item:hover,.legend .item.sel{color:var(--text)}
+.legend .lolli{position:relative;width:38px;height:16px;flex:0 0 auto}
+.legend .lolli::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--c)}
+.legend .lolli i{position:absolute;left:50%;top:1px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#f6f4ef;border:4px solid var(--c)}
+.legend .item.sel .lolli i{box-shadow:0 0 8px var(--c)}
+.legend .pager{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto;color:#78838d;font-size:12px}
+.legend .pager button{border:0;background:none;color:#8c98a2;font-size:15px;cursor:pointer;padding:4px 5px;line-height:1}
+.legend .pager button:disabled{opacity:.28;cursor:default}
+.legend .item.hide{display:none}
+table.scoreboard{width:100%;border-collapse:separate;border-spacing:0 3px;margin:24px 0 0}
+.scoreboard th{text-align:left;padding:8px 26px 12px;font-size:15px;font-weight:600;color:#f0f2f5}
+.scoreboard td{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 26px;font-size:19px;color:var(--text)}
+.scoreboard td:first-child{border-left:1px solid var(--line);border-radius:7px 0 0 7px}
+.scoreboard td:last-child{border-right:1px solid var(--line);border-radius:0 7px 7px 0}
+.scoreboard tr:nth-child(even) td{background:var(--panel2)}
+.scoreboard th:nth-child(1),.scoreboard td:nth-child(1){width:19%}
+.scoreboard th:nth-child(2),.scoreboard td:nth-child(2){width:46%}
+.scoreboard th:nth-child(3),.scoreboard td:nth-child(3){width:35%}
+.scoreboard td a{color:var(--link);text-decoration:none}
+.scoreboard td a:hover{text-decoration:underline}
+.pagehead{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin:34px 0 14px}
+.pagehead h1{font-size:30px;font-weight:400;margin:0}
+.note{color:var(--muted);font-size:13px;line-height:1.6}
+.team-hero{text-align:center;margin:56px 0 92px}
+.team-hero h1{font-size:56px;font-weight:300;margin:0 0 24px;letter-spacing:.4px}
+.team-hero .place,.team-hero .points{font-size:30px;font-weight:300;line-height:1.55}
+.team-hero .muted{font-size:22px;color:var(--muted)}
+.team-note{max-width:640px;margin:24px auto 0;color:var(--muted);font-size:13px;line-height:1.6}
+h2{font-size:27px;font-weight:400;margin:0 0 18px}
+.members{width:100%;border-collapse:separate;border-spacing:0 2px;margin:0 0 38px}
+.members th{text-align:left;padding:8px 18px;font-size:14px;color:#e8eaed;font-weight:600}
+.members td{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 18px;font-size:16px}
+.members td:first-child{border-left:1px solid var(--line)}
+.members td:last-child{border-right:1px solid var(--line)}
+.members tr:nth-child(even) td{background:var(--panel2)}
+.members th:last-child,.members td:last-child{text-align:right;width:26%}
+.members a{color:var(--link);text-decoration:none}
+.members a:hover{text-decoration:underline}
+.list-table{width:100%;border-collapse:separate;border-spacing:0 2px;margin:14px 0 30px}
+.list-table th{text-align:left;padding:8px 16px;font-size:13px;color:#cfd4da;font-weight:600}
+.list-table td{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 16px;font-size:14px}
+.list-table td:first-child{border-left:1px solid var(--line)}
+.list-table td:last-child{border-right:1px solid var(--line)}
+.list-table tr:nth-child(even) td{background:var(--panel2)}
+.list-table a{color:var(--link);text-decoration:none}
+.list-table a:hover{text-decoration:underline}
+.filter{width:100%;max-width:420px;margin:6px 0 16px;padding:11px 14px;border:1px solid var(--line);border-radius:7px;background:#1f2329;color:var(--text);font:inherit;font-size:14px;outline:none}
+.filter:focus{border-color:#5b6673}
+.card{background:#1f2329;border:1px solid var(--line);border-radius:9px;padding:22px 24px;margin:18px 0}
+.card p{margin:0 0 12px;color:#cfd4da}
+.card p:last-child{margin-bottom:0}
+.foot{text-align:center;color:#6f7680;font-size:12px;padding:6px 20px 38px}
+.foot a{color:#8e959e;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media (max-width:820px){
+  .topbar .wrap{height:auto;padding:14px 18px;flex-wrap:wrap;gap:0}
+  .links,.right{display:none}
+  .brand{font-size:29px;font-weight:600}
+  .menu-btn{display:block}
+  body.menu-open .links{display:flex;flex-direction:column;align-items:flex-start;gap:0;flex:0 0 100%;padding:6px 0 4px}
+  body.menu-open .links a{padding:9px 0;font-size:15px}
+  main.wrap{padding:12px 12px 28px}
+  .chart-card{padding:6px 6px 2px;border-radius:8px}
+  .legend{gap:8px;padding:4px 2px 8px}
+  .legend .items{gap:9px}
+  .legend .item{font-size:11.5px;gap:5px}
+  .legend .lolli{width:25px}
+  .legend .lolli i{width:12px;height:12px;margin-left:-6px;top:2px;border-width:3px}
+  .legend .lolli::before{top:7px}
+  .legend .pager{gap:2px;font-size:10.5px}
+  .legend .pager button{font-size:13px;padding:3px}
+  .scoreboard th{padding:6px 16px 10px;font-size:13px}
+  .scoreboard td{padding:16px 16px;font-size:18px}
+  .team-hero{margin:36px 0 58px}
+  .team-hero h1{font-size:44px;margin-bottom:18px}
+  .team-hero .place,.team-hero .points{font-size:25px}
+  .team-hero .muted{font-size:19px}
+  .members td{font-size:14px;padding:13px 12px}
+  .members th{padding:6px 12px}
+  h2{font-size:23px}
+  .pagehead h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="index.html">IJCO 2025</a>
+<nav class="links">
+<a href="users.html" class="on">Users</a>
+<a href="teams.html" class="">Teams</a>
+<a href="index.html" class="">Scoreboard</a>
+<a href="challenges.html" class="">Challenges</a>
+</nav>
+<div class="right"><span>Notifications</span><span>Team</span><span>Profile</span><span>Settings</span><span>A+</span><span>◐</span></div>
+<button class="menu-btn" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+<main class="wrap">
+<div class="pagehead"><h1>Users</h1><span class="note">73 participants</span></div>
+<p class="note">Names, teams and countries are from the official IJCO 2025 results spreadsheet. Individual scores were not part of the published screenshots.</p>
+<input class="filter" id="user-filter" type="search" placeholder="Filter by name, team or country" aria-label="Filter users">
+<table class="list-table" id="users-table"><thead><tr><th>User Name</th><th>Team</th><th>Country</th></tr></thead><tbody><tr id="keenan-grant-halim"><td>KEENAN GRANT HALIM</td><td><a href="teams/1/">T18</a></td><td>Indonesia</td></tr><tr id="grace-mischelle-tjiptoning"><td>GRACE MISCHELLE TJIPTONING</td><td><a href="teams/1/">T18</a></td><td>Indonesia</td></tr><tr id="richardo-jayden-wiguna"><td>RICHARDO JAYDEN WIGUNA</td><td><a href="teams/1/">T18</a></td><td>Indonesia</td></tr><tr id="erik-ivan-piza-lopez"><td>ERIK IVAN PIZA LOPEZ</td><td><a href="teams/2/">T16</a></td><td>Mexico</td></tr><tr id="david-faithe-iyawan"><td>DAVID FAITHE IYAWAN</td><td><a href="teams/2/">T16</a></td><td>Indonesia</td></tr><tr id="angel-khin-maung-htwe"><td>ANGEL KHIN MAUNG HTWE</td><td><a href="teams/2/">T16</a></td><td>Myanmar</td></tr><tr id="mohannad-hussam-ghazi-hudaib"><td>MOHANNAD HUSSAM GHAZI HUDAIB</td><td><a href="teams/2/">T16</a></td><td>Jordan</td></tr><tr id="pranav-vadugapalayam-saravanamoorthi"><td>PRANAV VADUGAPALAYAM SARAVANAMOORTHI</td><td><a href="teams/2/">T16</a></td><td>Singapore</td></tr><tr id="sia-eu-jin"><td>SIA EU JIN</td><td><a href="teams/3/">T01</a></td><td>Malaysia</td></tr><tr id="ja-far-mutaz-naji-aburadi"><td>JA&#x27;FAR MUTAZ NAJI ABURADI</td><td><a href="teams/3/">T01</a></td><td>Jordan</td></tr><tr id="ma-yuchen"><td>MA YUCHEN</td><td><a href="teams/3/">T01</a></td><td>Singapore</td></tr><tr id="sai-han-myo-shane"><td>SAI HAN MYO SHANE</td><td><a href="teams/3/">T01</a></td><td>Myanmar</td></tr><tr id="sebastian-harry-arsena"><td>SEBASTIAN HARRY ARSENA</td><td><a href="teams/4/">T03</a></td><td>Indonesia</td></tr><tr id="jonathan-wong-wei-shan"><td>JONATHAN WONG WEI SHAN</td><td><a href="teams/4/">T03</a></td><td>Malaysia</td></tr><tr id="caleb-koh"><td>CALEB KOH</td><td><a href="teams/4/">T03</a></td><td>Singapore</td></tr><tr id="abdurakhimov-yusufbek"><td>ABDURAKHIMOV YUSUFBEK</td><td><a href="teams/4/">T03</a></td><td>Uzbekistan</td></tr><tr id="tristan-emiliano-lizarraga-navarro"><td>TRISTAN EMILIANO LIZARRAGA NAVARRO</td><td><a href="teams/5/">T04</a></td><td>Mexico</td></tr><tr id="jayvohn-princeton-santoso"><td>JAYVOHN PRINCETON SANTOSO</td><td><a href="teams/5/">T04</a></td><td>Indonesia</td></tr><tr id="eldar-hamidov"><td>ELDAR HAMIDOV</td><td><a href="teams/5/">T04</a></td><td>Azerbaijan</td></tr><tr id="ahmad-yousef-a-elhmouz"><td>AHMAD YOUSEF A. ELHMOUZ</td><td><a href="teams/5/">T04</a></td><td>Jordan</td></tr><tr id="rashi-pandya"><td>RASHI PANDYA</td><td><a href="teams/6/">T12</a></td><td>Indonesia</td></tr><tr id="luis-fernando-ayala-aragon"><td>LUIS FERNANDO AYALA ARAGON</td><td><a href="teams/6/">T12</a></td><td>Mexico</td></tr><tr id="abedalaziz-mohammad-saeed-mohammad-alzghoul"><td>ABEDALAZIZ MOHAMMAD SAEED MOHAMMAD ALZGHOUL</td><td><a href="teams/6/">T12</a></td><td>Jordan</td></tr><tr id="foo-yong-en"><td>FOO YONG EN</td><td><a href="teams/6/">T12</a></td><td>Singapore</td></tr><tr id="korobitskii-geogrii"><td>KOROBITSKII GEOGRII</td><td><a href="teams/7/">T07</a></td><td>Russia</td></tr><tr id="kota-takikawa"><td>KOTA TAKIKAWA</td><td><a href="teams/7/">T07</a></td><td>Singapore</td></tr><tr id="sohaib-abdalnaser-sabri-qunaibi"><td>SOHAIB ABDALNASER SABRI QUNAIBI</td><td><a href="teams/7/">T07</a></td><td>Jordan</td></tr><tr id="isaias-gorocica-elizondo"><td>ISAIAS GOROCICA ELIZONDO</td><td><a href="teams/7/">T07</a></td><td>Mexico</td></tr><tr id="bagoes-satrio-djajoesman"><td>BAGOES SATRIO DJAJOESMAN</td><td><a href="teams/12/">T02</a></td><td>Indonesia</td></tr><tr id="nicholas-wong-wei-hsien"><td>NICHOLAS WONG WEI HSIEN</td><td><a href="teams/12/">T02</a></td><td>Malaysia</td></tr><tr id="kamal-gadirli"><td>KAMAL GADIRLI</td><td><a href="teams/12/">T02</a></td><td>Azerbaijan</td></tr><tr id="gauss-becerra-reynoso"><td>GAUSS BECERRA REYNOSO</td><td><a href="teams/12/">T02</a></td><td>Mexico</td></tr><tr id="kyanra-altaira-hubie-hartadi"><td>KYANRA ALTAIRA HUBIE HARTADI</td><td><a href="teams/13/">T05</a></td><td>Indonesia</td></tr><tr id="prajna-viriya-setio"><td>PRAJNA VIRIYA SETIO</td><td><a href="teams/13/">T05</a></td><td>Indonesia</td></tr><tr id="itzayana-corazon-de-maria-perezgarza-flores"><td>ITZAYANA CORAZON DE MARIA PEREZGARZA FLORES</td><td><a href="teams/13/">T05</a></td><td>Mexico</td></tr><tr id="jenna-wong"><td>JENNA WONG</td><td><a href="teams/13/">T05</a></td><td>Singapore</td></tr><tr id="felicia-kaware"><td>FELICIA KAWARE</td><td><a href="teams/9/">T06</a></td><td>Singapore</td></tr><tr id="nyoman-satria-wirya-naradhipa"><td>NYOMAN SATRIA WIRYA NARADHIPA</td><td><a href="teams/9/">T06</a></td><td>Indonesia</td></tr><tr id="chengjun-han"><td>CHENGJUN HAN</td><td><a href="teams/9/">T06</a></td><td>Malaysia</td></tr><tr id="hadi-sebastian-santamaria-meza"><td>HADI SEBASTIAN SANTAMARIA MEZA</td><td><a href="teams/9/">T06</a></td><td>Mexico</td></tr><tr id="islam-taysseer-zaidan-masoudi"><td>ISLAM TAYSSEER ZAIDAN MASOUDI</td><td><a href="teams/14/">T08</a></td><td>Jordan</td></tr><tr id="aisyah-almaghina-manarina"><td>AISYAH ALMAGHINA MANARINA</td><td><a href="teams/14/">T08</a></td><td>Indonesia</td></tr><tr id="ng-shi-han"><td>NG SHI HAN</td><td><a href="teams/14/">T08</a></td><td>Singapore</td></tr><tr id="diego-hernandez-perez"><td>DIEGO HERNANDEZ PEREZ</td><td><a href="teams/14/">T08</a></td><td>Mexico</td></tr><tr id="omar-ahmad-ramadan-khaireddin"><td>OMAR AHMAD RAMADAN KHAIREDDIN</td><td><a href="teams/8/">T09</a></td><td>Jordan</td></tr><tr id="bradley-vincenzo-halim"><td>BRADLEY VINCENZO HALIM</td><td><a href="teams/8/">T09</a></td><td>Indonesia</td></tr><tr id="abraham-rodriguez-martinez"><td>ABRAHAM RODRIGUEZ MARTINEZ</td><td><a href="teams/8/">T09</a></td><td>Mexico</td></tr><tr id="lucas-freitas-vieira"><td>LUCAS FREITAS VIEIRA</td><td><a href="teams/8/">T09</a></td><td>Brazil</td></tr><tr id="kingsley-hin-yiu-lim"><td>KINGSLEY HIN YIU LIM</td><td><a href="teams/16/">T10</a></td><td>Australia</td></tr><tr id="akia-abipraya-pangesdiyanto"><td>AKIA ABIPRAYA PANGESDIYANTO</td><td><a href="teams/16/">T10</a></td><td>Indonesia</td></tr><tr id="jose-antonio-cervantes-contreras"><td>JOSE ANTONIO CERVANTES CONTRERAS</td><td><a href="teams/16/">T10</a></td><td>Mexico</td></tr><tr id="mohammad-ra-ed-d-yab-alhloul"><td>MOHAMMAD RA&#x27;ED D&#x27;YAB ALHLOUL</td><td><a href="teams/16/">T10</a></td><td>Jordan</td></tr><tr id="juliano-spadoni-melecchi-freitas"><td>JULIANO SPADONI MELECCHI FREITAS</td><td><a href="teams/11/">T11</a></td><td>Brazil</td></tr><tr id="viriya-monggallano-tanjaya"><td>VIRIYA MONGGALLANO TANJAYA</td><td><a href="teams/11/">T11</a></td><td>Indonesia</td></tr><tr id="romina-phoutharaksa-douangmala"><td>ROMINA PHOUTHARAKSA DOUANGMALA</td><td><a href="teams/11/">T11</a></td><td>Laos</td></tr><tr id="wan-zahin-syafiqhah-binti-abdul-fattah"><td>WAN ZAHIN SYAFIQHAH BINTI ABDUL FATTAH</td><td><a href="teams/11/">T11</a></td><td>Malaysia</td></tr><tr id="kier-laurenz-alfonso"><td>KIER LAURENZ ALFONSO</td><td><a href="teams/17/">T13</a></td><td>Singapore</td></tr><tr id="james-johnson-chow"><td>JAMES JOHNSON CHOW</td><td><a href="teams/17/">T13</a></td><td>Indonesia</td></tr><tr id="chang-hua-keat"><td>CHANG HUA KEAT</td><td><a href="teams/17/">T13</a></td><td>Malaysia</td></tr><tr id="ander-david-curiel-cervantes"><td>ANDER DAVID CURIEL CERVANTES</td><td><a href="teams/17/">T13</a></td><td>Mexico</td></tr><tr id="odilov-abdugani"><td>ODILOV ABDUGANI</td><td><a href="teams/10/">T14</a></td><td>Uzbekistan</td></tr><tr id="lin-jian-le-javier"><td>LIN JIAN LE JAVIER</td><td><a href="teams/10/">T14</a></td><td>Singapore</td></tr><tr id="bashar-sohail-ali-alsawalqah"><td>BASHAR SOHAIL ALI ALSAWALQAH</td><td><a href="teams/10/">T14</a></td><td>Jordan</td></tr><tr id="jorge-mateo-garcia-garcia"><td>JORGE MATEO GARCIA GARCIA</td><td><a href="teams/10/">T14</a></td><td>Mexico</td></tr><tr id="maria-valentina-sutillo-gaiotto"><td>MARIA VALENTINA SUTILLO GAIOTTO</td><td><a href="teams/18/">T15</a></td><td>Brazil</td></tr><tr id="yug-gandhi"><td>YUG GANDHI</td><td><a href="teams/18/">T15</a></td><td>India</td></tr><tr id="lemuel-lucas-leann"><td>LEMUEL LUCAS LEANN</td><td><a href="teams/18/">T15</a></td><td>Singapore</td></tr><tr id="osiris-contreras-garcia"><td>OSIRIS CONTRERAS GARCIA</td><td><a href="teams/18/">T15</a></td><td>Mexico</td></tr><tr id="junhao-huang"><td>JUNHAO HUANG</td><td><a href="teams/15/">T17</a></td><td>China</td></tr><tr id="oh-wen-yu"><td>OH WEN YU</td><td><a href="teams/15/">T17</a></td><td>Singapore</td></tr><tr id="ian-keh"><td>IAN KEH</td><td><a href="teams/15/">T17</a></td><td>Malaysia</td></tr><tr id="omar-hernandez-perez"><td>OMAR HERNANDEZ PEREZ</td><td><a href="teams/15/">T17</a></td><td>Mexico</td></tr><tr id="sanad-taha-eliyyan-alquaisi"><td>SANAD TAHA ELIYYAN ALQUAISI</td><td><a href="teams/15/">T17</a></td><td>Jordan</td></tr></tbody></table>
+</main>
+<footer class="foot"><a href="about.html">About &amp; sources</a></footer>
+<script>(function(){var b=document.querySelector('.menu-btn');if(b){b.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o?'true':'false');});}})();</script>
+<script>(function(){var f=document.getElementById('user-filter');if(!f)return;f.addEventListener('input',function(){var q=f.value.toLowerCase();document.querySelectorAll('#users-table tbody tr').forEach(function(tr){tr.style.display=tr.textContent.toLowerCase().indexOf(q)>=0?'':'none';});});})();</script>
+</body>
+</html>

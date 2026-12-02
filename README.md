@@ -1,46 +1,63 @@
 # IJCO 2025 — scoreboard reconstruction
 
-Reconstruction of the `ijco2025.ctfd.io` scoreboard and team pages, rebuilt from screenshots published on Instagram on 30 July 2026.
+Reconstruction of the `ijco2025.ctfd.io` scoreboard and team pages, rebuilt from screenshots published on Instagram on 30 July 2026 after the original CTFd instance went offline.
 
 Team **T04** finished **5th** with **1010 points**. The official SIMCC results list the same team number for Eldar Hamidov (Azerbaijan). Other teams stay in the scoreboard and in the score graph — the curves were traced from the screenshot itself, not invented.
 
-Target URL: **https://ijco2025.github.io/** — this requires a GitHub account or organization named `ijco2025` and a repository named `ijco2025.github.io`.
+Live site: **https://ijco2025.github.io/**
 
-This is a reconstruction, not the original site. It is not affiliated with SIMCC, NUS, NCL or CTFd.
+This is a reconstruction, not the original site. It is not affiliated with SIMCC, NUS, NCL or CTFd. The About page carries the full source list.
+
+## Build
+
+```sh
+python build_site.py
+```
+
+No dependencies beyond the standard library, no network access. The script regenerates every page from `data/`.
 
 ## Files
 
-- `index.html` — scoreboard page (HTML, CSS and JavaScript inline). No build step, no dependencies, no network calls.
-- `team.html` — team T04 page (5th place, 1010 points, four member names — the per-member score column was removed as requested).
-- `teams/5/index.html` — same team page at the original URL path `/teams/5/`.
+Generated pages (these are what gets published):
 
-All pages are static and offline-friendly. Links between them are relative, so the site works from a local folder as well as from GitHub Pages.
+- `index.html` — scoreboard: score graph, legend pager, all 18 teams
+- `teams/1/` … `teams/18/` — one page per team (place, score, members, awards)
+- `team.html` — redirect to `teams/5/` (the original URL for T04 was `/teams/5`)
+- `teams.html`, `users.html`, `challenges.html` — the other public nav pages
+- `about.html` — provenance and sources
+
+Working files (kept local, not published):
+
+- `build_site.py` — the generator
+- `data/ijco_r2.xlsx` — official SIMCC results list (member names, teams, countries, individual awards)
+- `data/tracks.json`, `data/chart_tracks.json` — per-team curve points traced from the screenshot
+- `reference/` — the published screenshots used as the source
+- `shots/` — verification renders
+
+## Data coverage
+
+| Field | Source |
+|---|---|
+| Places 1–7 and their scores | the published scoreboard screenshot |
+| Places 8–18 | not visible in the screenshot → shown as `—` |
+| Score graph curves | traced from the screenshot pixels |
+| T04 member scores | the published screenshot of `/teams/5` |
+| Other member scores | never captured → shown as `—` |
+| Members, countries, individual awards | official results spreadsheet |
 
 ## Publish on GitHub Pages
 
-1. Create a GitHub account or organization named **`ijco2025`** (if that name is already taken, this exact URL is not available).
-2. Create a new public repository named **`ijco2025.github.io`** under it.
-3. Upload all files from this folder, keeping the `teams/5/` folder structure. Commit directly to `main`.
-4. Repository → **Settings** → **Pages** → *Build and deployment*:
-   - Source: **Deploy from a branch**
-   - Branch: `main`, folder `/ (root)` → **Save**
-5. After ~1 minute the site is live at:
-   - **https://ijco2025.github.io/**
-
-Team page URLs:
-   - `https://ijco2025.github.io/team.html`
-   - `https://ijco2025.github.io/teams/5/`
-
-Alternative from a terminal, from inside this folder:
+The site is already live; to push a new build:
 
 ```sh
-git init
-git add .
-git commit -m "IJCO 2025 scoreboard reconstruction"
-git remote add origin https://github.com/ijco2025/ijco2025.github.io.git
-git branch -M main
-git push -u origin main
+git clone https://github.com/ijco2025/ijco2025.github.io.git deploy
+python build_site.py
+cp index.html team.html teams.html users.html challenges.html about.html README.md deploy/
+cp -r teams deploy/
+cd deploy && git add -A && git commit -m "Update scoreboard" && git push
 ```
+
+Repository → **Settings** → **Pages** → *Build and deployment*: source **Deploy from a branch**, branch `main`, folder `/ (root)`.
 
 ## Custom domain (optional)
 

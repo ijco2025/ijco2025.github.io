@@ -2,11 +2,11 @@
 
 Reconstruction of the `ijco2025.ctfd.io` scoreboard and team pages, rebuilt from screenshots published on Instagram on 30 July 2026 after the original CTFd instance went offline.
 
-Team **T04** finished **5th** with **1010 points**. The official SIMCC results list the same team number for Eldar Hamidov (Azerbaijan). Places 1–7 come from the screenshot itself; places 8–18 are extrapolated from the traced curves and labelled as estimates wherever they appear.
+Team **T04** finished **5th** with **1010 points**. The official SIMCC results list the same team number for Eldar Hamidov (Azerbaijan). Places 1–7 come from the screenshot itself; places 8–18 are extrapolated from the traced curves and shown as plain scores, with the extrapolation drawn as the dashed tails in the graph.
 
 Live site: **https://ijco2025.github.io/**
 
-This is a reconstruction, not the original site. It is not affiliated with SIMCC, NUS, NCL or CTFd. The About page carries the full source list.
+This is a reconstruction, not the original site. It is not affiliated with SIMCC, NUS, NCL or CTFd.
 
 ## Build
 
@@ -26,7 +26,6 @@ Generated pages (these are what gets published):
 - `teams/1/` … `teams/18/` — one page per team (place, score, members, awards)
 - `team.html` — redirect to `teams/5/` (the original URL for T04 was `/teams/5`)
 - `teams.html`, `users.html`, `challenges.html` — the other public nav pages
-- `about.html` — provenance and sources
 
 Working files (kept local, not published):
 
@@ -45,7 +44,7 @@ Working files (kept local, not published):
 | Field | Source |
 |---|---|
 | Places 1–7 and their scores | the published scoreboard screenshot |
-| Places 8–18 | not visible in the screenshot → extrapolated from each team’s curve along the leaders’ progress profile, drawn as dashed tails and labelled as estimates |
+| Places 8–18 | not visible in the screenshot → extrapolated from each team’s curve along the leaders’ progress profile, drawn as dashed tails in the graph |
 | Score graph solid curves | traced from the screenshot pixels |
 | T04 member scores | the published screenshot of `/teams/5` |
 | Other member scores | never captured → shown as `—` |
@@ -58,7 +57,7 @@ The site is already live; to push a new build:
 ```sh
 git clone https://github.com/ijco2025/ijco2025.github.io.git deploy
 python build_site.py
-cp index.html team.html teams.html users.html challenges.html about.html README.md deploy/
+cp index.html team.html teams.html users.html challenges.html README.md deploy/
 cp -r teams deploy/
 cd deploy && git add -A && git commit -m "Update scoreboard" && git push
 ```

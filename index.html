@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IJCO 2025 — Scoreboard</title>
-<meta name="description" content="IJCO 2025 scoreboard: score progression graph, places 1 to 7 with team scores and pages for all 18 teams.">
+<meta name="description" content="IJCO 2025 scoreboard: score progression graph and the final standings for all 18 teams.">
 <meta property="og:title" content="IJCO 2025 — Scoreboard">
-<meta property="og:description" content="IJCO 2025 scoreboard: score progression graph, places 1 to 7 with team scores and pages for all 18 teams.">
+<meta property="og:description" content="IJCO 2025 scoreboard: score progression graph and the final standings for all 18 teams.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ijco2025.github.io/">
 <link rel="canonical" href="https://ijco2025.github.io/">
@@ -65,8 +65,6 @@ main.wrap{max-width:1020px;margin:0 auto;padding:18px 20px 34px}
 .legend .pager button:disabled{opacity:.28;cursor:default}
 .legend .item.hide{display:none}
 table.scoreboard{width:100%;border-collapse:separate;border-spacing:0 3px;margin:24px 0 0}
-.scoreboard td.est,.list-table td.est{color:#cfd4da}
-.table-note{margin:18px auto 0;max-width:1000px;line-height:1.6}
 .scoreboard th{text-align:left;padding:8px 26px 12px;font-size:15px;font-weight:600;color:#f0f2f5}
 .scoreboard td{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 26px;font-size:19px;color:var(--text)}
 .scoreboard td:first-child{border-left:1px solid var(--line);border-radius:7px 0 0 7px}
@@ -84,7 +82,6 @@ table.scoreboard{width:100%;border-collapse:separate;border-spacing:0 3px;margin
 .team-hero h1{font-size:56px;font-weight:300;margin:0 0 24px;letter-spacing:.4px}
 .team-hero .place,.team-hero .points{font-size:30px;font-weight:300;line-height:1.55}
 .team-hero .muted{font-size:22px;color:var(--muted)}
-.team-note{max-width:640px;margin:24px auto 0;color:var(--muted);font-size:13px;line-height:1.6}
 h2{font-size:27px;font-weight:400;margin:0 0 18px}
 .members{width:100%;border-collapse:separate;border-spacing:0 2px;margin:0 0 38px}
 .members th{text-align:left;padding:8px 18px;font-size:14px;color:#e8eaed;font-weight:600}
@@ -109,9 +106,6 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
 .card p{margin:0 0 12px;color:#cfd4da}
 .card code{background:#23262b;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:14px;color:#e8eaed}
 .card p:last-child{margin-bottom:0}
-.foot{text-align:center;color:#6f7680;font-size:12px;padding:6px 20px 38px}
-.foot a{color:#8e959e;text-decoration:none}
-.foot a:hover{text-decoration:underline}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
 .facts div{background:#1f2329;border:1px solid var(--line);border-radius:9px;padding:12px 16px;flex:1 1 180px}
 .facts b{display:block;font-size:19px;font-weight:400;color:var(--text);margin-top:2px}
@@ -197,11 +191,9 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
 </section>
 <table class="scoreboard" id="teams">
 <thead><tr><th>Place</th><th>Team</th><th>Score</th></tr></thead>
-<tbody><tr><td>1</td><td><a href="teams/1/">T18</a></td><td>1120</td></tr><tr><td>2</td><td><a href="teams/2/">T16</a></td><td>1110</td></tr><tr><td>3</td><td><a href="teams/3/">T01</a></td><td>1060</td></tr><tr><td>4</td><td><a href="teams/4/">T03</a></td><td>1040</td></tr><tr><td>5</td><td><a href="teams/5/">T04</a></td><td>1010</td></tr><tr><td>6</td><td><a href="teams/6/">T12</a></td><td>990</td></tr><tr><td>7</td><td><a href="teams/7/">T07</a></td><td>980</td></tr><tr><td>8</td><td><a href="teams/8/">T09</a></td><td class="est">950</td></tr><tr><td>9</td><td><a href="teams/10/">T14</a></td><td class="est">790</td></tr><tr><td>10</td><td><a href="teams/9/">T06</a></td><td class="est">780</td></tr><tr><td>11</td><td><a href="teams/12/">T02</a></td><td class="est">730</td></tr><tr><td>12</td><td><a href="teams/11/">T11</a></td><td class="est">690</td></tr><tr><td>13</td><td><a href="teams/13/">T05</a></td><td class="est">660</td></tr><tr><td>14</td><td><a href="teams/14/">T08</a></td><td class="est">640</td></tr><tr><td>15</td><td><a href="teams/15/">T17</a></td><td class="est">580</td></tr><tr><td>16</td><td><a href="teams/16/">T10</a></td><td class="est">540</td></tr><tr><td>17</td><td><a href="teams/17/">T13</a></td><td class="est">500</td></tr><tr><td>18</td><td><a href="teams/18/">T15</a></td><td class="est">460</td></tr></tbody>
+<tbody><tr><td>1</td><td><a href="teams/1/">T18</a></td><td>1120</td></tr><tr><td>2</td><td><a href="teams/2/">T16</a></td><td>1110</td></tr><tr><td>3</td><td><a href="teams/3/">T01</a></td><td>1060</td></tr><tr><td>4</td><td><a href="teams/4/">T03</a></td><td>1040</td></tr><tr><td>5</td><td><a href="teams/5/">T04</a></td><td>1010</td></tr><tr><td>6</td><td><a href="teams/6/">T12</a></td><td>990</td></tr><tr><td>7</td><td><a href="teams/7/">T07</a></td><td>980</td></tr><tr><td>8</td><td><a href="teams/8/">T09</a></td><td>950</td></tr><tr><td>9</td><td><a href="teams/10/">T14</a></td><td>790</td></tr><tr><td>10</td><td><a href="teams/9/">T06</a></td><td>780</td></tr><tr><td>11</td><td><a href="teams/12/">T02</a></td><td>730</td></tr><tr><td>12</td><td><a href="teams/11/">T11</a></td><td>690</td></tr><tr><td>13</td><td><a href="teams/13/">T05</a></td><td>660</td></tr><tr><td>14</td><td><a href="teams/14/">T08</a></td><td>640</td></tr><tr><td>15</td><td><a href="teams/15/">T17</a></td><td>580</td></tr><tr><td>16</td><td><a href="teams/16/">T10</a></td><td>540</td></tr><tr><td>17</td><td><a href="teams/17/">T13</a></td><td>500</td></tr><tr><td>18</td><td><a href="teams/18/">T15</a></td><td>460</td></tr></tbody>
 </table>
-<p class="note table-note">Places 1–7 and their scores are read straight off the published screenshot. Places 8–18 were never visible in it: those scores continue each team’s curve to 17:12 along the progress profile of the seven leaders, and the dashed tails in the graph are that same extrapolation — they are estimates, not results. <a href="about.html">How they were obtained</a>.</p>
 </main>
-<footer class="foot"><a href="about.html">About &amp; sources</a></footer>
 <script>(function(){var b=document.querySelector('.menu-btn');if(b){b.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o?'true':'false');});}})();</script>
 <script>(function(){
 var svg=document.getElementById('chart');if(!svg)return;

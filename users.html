@@ -1,194 +1,425 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Users — IJCO 2025</title>
 <meta name="description" content="IJCO 2025 participants.">
+<meta name="theme-color" content="#14171b">
 <meta property="og:title" content="Users — IJCO 2025">
 <meta property="og:description" content="IJCO 2025 participants.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ijco2025.github.io/users.html">
 <link rel="canonical" href="https://ijco2025.github.io/users.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314171b'/%3E%3Cpath d='M7 23 L12 9 L17 18 L21 11 L25 23' fill='none' stroke='%23e07a3c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('ijco-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <style>
 :root{
+  --maxw:1560px; --pad:30px;
   --bg:#191c20; --panel:#22262c; --panel2:#1f2329; --line:#3a414a;
   --text:#e8eaed; --muted:#9aa1ab; --dim:#7d848d; --link:#6ea8e8;
+  --topbar:#14171b; --chartbg:#1b1e23;
+  --grid:#c9ccd1; --axis:#b9bdc4; --axis-dim:#8d939b;
+  --tipbg:#2b3038; --tipbd:#6b7480; --tiptx:#dfe3e8; --dot:#f6f4ef;
+  --hover:#2a2f36; --shadow:0 10px 30px rgba(0,0,0,.5);
+  --ok:#67c23a; --gold:#e8c14a; --silver:#c3ccd6; --bronze:#c98a56;
+}
+html[data-theme="light"]{
+  --bg:#f1f4f7; --panel:#e6ebf1; --panel2:#f8fafc; --line:#c9d2dc;
+  --text:#14181d; --muted:#586372; --dim:#6b7785; --link:#1a5cab;
+  --topbar:#ffffff; --chartbg:#ffffff;
+  --grid:#cfd6de; --axis:#5a6572; --axis-dim:#8b95a1;
+  --tipbg:#ffffff; --tipbd:#b9c3cf; --tiptx:#14181d; --dot:#ffffff;
+  --hover:#dde4ec; --shadow:0 10px 30px rgba(20,28,40,.16);
+  --ok:#3f7d20; --gold:#9a7415; --silver:#6d7885; --bronze:#8a5a2e;
 }
 *{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Lato,"Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:15px/1.55 Lato,"Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main,.topbar,.foot{width:100%}
+main{flex:1 0 auto}
 a{color:var(--link)}
-.topbar{background:#14171b;border-bottom:1px solid var(--line)}
-.topbar .wrap{max-width:1200px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;gap:26px}
+img,svg{max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 14px;text-decoration:none;transition:top .15s}
+.skip:focus{top:12px}
+
+/* ---------- top bar ---------- */
+.topbar{background:var(--topbar);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.topbar .wrap{height:56px;display:flex;align-items:center;gap:26px}
 .brand{color:var(--text);font-size:21px;font-weight:600;text-decoration:none;letter-spacing:.2px;white-space:nowrap}
+.brand:hover{color:var(--text)}
 .links{display:flex;gap:26px;align-items:center}
-.links a{color:var(--muted);font-size:17px;text-decoration:none;white-space:nowrap}
-.links a:hover{color:var(--text)}
-.right{margin-left:auto;display:flex;gap:24px;align-items:center;color:#98a0a8;font-size:17px;white-space:nowrap}
-.right .item{display:inline-flex;align-items:center;gap:9px;cursor:default}
-.right svg{width:20px;height:20px;fill:currentColor;flex:none}
-.right svg.lang{width:26px;height:18px}
-.right .lang rect{fill:currentColor}
-.right .lang text{fill:#14171b;font:700 10px Lato,"Segoe UI",sans-serif}
-.right .caret{width:0;height:0;border:5px solid transparent;border-top-color:currentColor;display:inline-block;margin-left:1px}
-.menu-btn{display:none;margin-left:auto;width:46px;height:42px;border:1px solid #3a414a;border-radius:8px;background:#20242a;padding:0;cursor:pointer}
-.menu-btn i{display:block;width:18px;height:2px;background:var(--text);margin:4px auto}
-main.wrap{max-width:1200px;margin:0 auto;padding:18px 24px 34px}
-.chart-card{background:#1b1e23;border-radius:10px;padding:10px 10px 4px}
+.links a{color:var(--muted);font-size:17px;text-decoration:none;white-space:nowrap;transition:color .15s}
+.links a:hover,.links a:focus-visible{color:var(--text)}
+.right{margin-left:auto;display:flex;gap:22px;align-items:center;color:#98a0a8;font-size:17px;white-space:nowrap}
+html[data-theme="light"] .right{color:var(--muted)}
+.item{display:inline-flex;align-items:center;gap:9px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;line-height:1;transition:color .15s}
+.item:hover,.item:focus-visible,.item[aria-expanded="true"]{color:var(--text)}
+.item svg{width:20px;height:20px;fill:currentColor;flex:none}
+.item svg.lang{width:26px;height:18px}
+.item .lang rect{fill:currentColor}
+.item .lang text{fill:var(--topbar);font:700 10px Lato,"Segoe UI",sans-serif}
+.caret{width:0;height:0;border:5px solid transparent;border-top-color:currentColor;display:inline-block;margin-left:1px;transform:translateY(2px)}
+.menu-btn{display:none;margin-left:auto;width:46px;height:42px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:0;cursor:pointer;flex:none}
+.menu-btn i{display:block;width:18px;height:2px;background:var(--text);margin:4px auto;transition:transform .18s,opacity .18s}
+body.menu-open .menu-btn i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+body.menu-open .menu-btn i:nth-child(2){opacity:0}
+body.menu-open .menu-btn i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- popovers ---------- */
+.pop{position:fixed;z-index:70;min-width:250px;max-width:calc(100vw - 24px);background:var(--panel2);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px;font-size:14px;color:var(--text)}
+.pop[hidden]{display:none}
+.pop h4{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.pop p{margin:0 0 10px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.pop p:last-child{margin-bottom:0}
+.pop a{font-size:13.5px}
+.pop .row{display:flex;align-items:center;gap:8px;padding:7px 0;color:var(--muted)}
+.pop .row b{color:var(--text);font-weight:600}
+.seg{display:flex;gap:6px;margin:2px 0 10px}
+.seg button{flex:1;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:8px 6px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--text);border-color:var(--dim)}
+
+/* ---------- chart ---------- */
+main.wrap{padding:22px var(--pad) 44px}
+.chart-card{background:var(--chartbg);border:1px solid var(--line);border-radius:10px;padding:10px 10px 4px;overflow:hidden}
 .chart-box{width:100%}
-#chart{display:block;width:100%;height:auto;font-family:inherit}
-#chart .grid{stroke:#c9ccd1;stroke-width:1.2;opacity:.78}
-#chart .axis{fill:#b9bdc4;font-size:20px}
-#chart .axis.hi{fill:#aeb3ba;font-weight:700}
-#chart .axis.lo{fill:#8d939b;font-weight:400}
-#chart .tick{stroke:#c9ccd1;stroke-width:1.2;opacity:.78}
-#chart .line{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
-#chart .pt{stroke:#12151a;stroke-width:1.4}
-#chart .hit{fill:none;stroke:transparent;stroke-width:15;pointer-events:stroke;cursor:pointer}
-#chart .track{transition:opacity .18s ease,filter .18s ease}
-#chart.has-sel .track:not(.sel){opacity:.12;filter:grayscale(1) blur(1.2px)}
-#chart.has-sel .track.sel{filter:drop-shadow(0 0 4px rgba(255,255,255,.35))}
-#chart .track:hover .line{stroke-width:4.2}
-#tip{pointer-events:none;opacity:0;transition:opacity .12s ease}
-#tip.show{opacity:1}
-#tip .box{fill:#2b3038;stroke:#6b7480;stroke-width:1}
-#tip .pointer{fill:#2b3038;stroke:#6b7480;stroke-width:1}
-#tip text{fill:#dfe3e8;font-size:16px;font-weight:500}
-.legend{display:flex;align-items:center;gap:16px;padding:6px 6px 10px;overflow-x:auto;scrollbar-width:none}
+svg.chart{display:block;width:100%;height:auto;aspect-ratio:1600/880;font-family:inherit;touch-action:manipulation}
+svg.chart.narrow{aspect-ratio:560/392}
+.only-narrow{display:none}
+.chart .grid{stroke:var(--grid);stroke-width:1.2;opacity:.78;vector-effect:non-scaling-stroke}
+.chart .tick{stroke:var(--grid);stroke-width:1.2;opacity:.78}
+.chart .axis{fill:var(--axis);font-size:20px}
+.chart .axis.lo{fill:var(--axis-dim)}
+.chart .line{fill:none;stroke:var(--c);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.chart .pt{fill:var(--c);stroke:var(--chartbg);stroke-width:1.4}
+.chart .pt-in{fill:var(--dot)}
+.chart .hit{fill:none;stroke:transparent;stroke-width:15;pointer-events:stroke;cursor:pointer}
+.chart .track{transition:opacity .18s ease,filter .18s ease}
+.chart.has-sel .track:not(.sel){opacity:.1;filter:grayscale(1) blur(1.1px)}
+.chart.has-sel .track.sel{filter:drop-shadow(0 0 5px rgba(127,127,127,.55))}
+.chart .track:hover .line{stroke-width:6.6}
+.chart .track.sel .line{stroke-width:6.6}
+html[data-theme="light"] .chart .line{stroke:var(--cl)}
+html[data-theme="light"] .chart .pt{fill:var(--cl)}
+.tip{pointer-events:none;opacity:0;transition:opacity .12s ease}
+.tip.show{opacity:1}
+.tip .box{fill:var(--tipbg);stroke:var(--tipbd);stroke-width:1}
+.tip .pointer{fill:var(--tipbg);stroke:var(--tipbd);stroke-width:1}
+.tip .tname{fill:var(--tiptx);font-size:15px;font-weight:700;text-anchor:middle}
+.tip .tsub{fill:var(--muted);font-size:12px;text-anchor:middle}
+.chart.narrow .axis{font-size:15px}
+.chart.narrow .line{stroke-width:4}
+.chart.narrow .pt{stroke-width:1.6}
+.chart.narrow .tname{font-size:13px}
+.chart.narrow .tsub{font-size:11px}
+
+/* ---------- legend ---------- */
+.legend{display:flex;align-items:center;gap:16px;padding:8px 0 10px;overflow-x:auto;scrollbar-width:none}
 .legend::-webkit-scrollbar{display:none}
-.legend .items{display:flex;align-items:center;gap:22px;flex:0 0 auto}
-.legend .item{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--dim);font:inherit;font-size:14px;cursor:pointer;padding:3px 0;white-space:nowrap}
+.legend .items{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.legend .item{display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--dim);font:inherit;font-size:13.5px;cursor:pointer;padding:3px 0;white-space:nowrap}
 .legend .item:hover,.legend .item.sel{color:var(--text)}
-.legend .lolli{position:relative;width:38px;height:16px;flex:0 0 auto}
+.legend .lolli{position:relative;width:30px;height:16px;flex:0 0 auto}
 .legend .lolli::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--c)}
-.legend .lolli i{position:absolute;left:50%;top:1px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#f6f4ef;border:4px solid var(--c)}
+.legend .lolli i{position:absolute;left:50%;top:1px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--dot);border:4px solid var(--c)}
+html[data-theme="light"] .legend .lolli::before{background:var(--cl)}
+html[data-theme="light"] .legend .lolli i{border-color:var(--cl)}
 .legend .item.sel .lolli i{box-shadow:0 0 8px var(--c)}
-.legend .pager{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto;color:#78838d;font-size:12px}
-.legend .pager button{border:0;background:none;color:#8c98a2;font-size:15px;cursor:pointer;padding:4px 5px;line-height:1}
+.legend .pager{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto;color:var(--dim);font-size:12px}
+.legend .pager button{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:4px 6px;line-height:1;border-radius:6px}
+.legend .pager button:hover:not(:disabled){color:var(--text);background:var(--panel)}
 .legend .pager button:disabled{opacity:.28;cursor:default}
 .legend .item.hide{display:none}
-table.scoreboard{width:100%;border-collapse:collapse;margin:26px 0 0}
-.scoreboard th{text-align:left;padding:0 26px 18px;font-size:21px;font-weight:700;color:#f0f2f5}
-.scoreboard td{padding:26px;font-size:23px;color:#f0f2f5;border-bottom:1px solid var(--line)}
+.legend #reset{display:none;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:4px 10px;cursor:pointer}
+.legend.has-sel #reset{display:inline-block}
+.legend #reset:hover{color:var(--text);border-color:var(--dim)}
+
+/* ---------- scoreboard ---------- */
+.scoreboard{width:100%;border-collapse:collapse;margin:26px 0 0}
+.scoreboard th{text-align:left;padding:0 26px 18px;font-size:21px;font-weight:700;color:var(--text)}
+.scoreboard td{padding:24px 26px;font-size:23px;color:var(--text);border-bottom:1px solid var(--line)}
+.scoreboard td:first-child{border-left:1px solid var(--line)}
+.scoreboard td:last-child{border-right:1px solid var(--line)}
 .scoreboard tbody tr:first-child td{border-top:1px solid var(--line)}
 .scoreboard tbody tr:nth-child(odd) td{background:var(--panel)}
+.scoreboard tbody tr:hover td{background:var(--hover)}
 .scoreboard td:first-child{font-weight:700}
 .scoreboard th:nth-child(1),.scoreboard td:nth-child(1){width:26%}
 .scoreboard th:nth-child(2),.scoreboard td:nth-child(2){width:45%}
 .scoreboard th:nth-child(3),.scoreboard td:nth-child(3){width:29%}
 .scoreboard td a{color:var(--link);text-decoration:none}
 .scoreboard td a:hover{text-decoration:underline}
-.pagehead{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin:34px 0 14px}
+
+/* ---------- generic page bits ---------- */
+.pagehead{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin:34px 0 14px;flex-wrap:wrap}
 .pagehead h1{font-size:30px;font-weight:400;margin:0}
 .note{color:var(--muted);font-size:13px;line-height:1.6}
-.team-hero{text-align:center;margin:56px 0 92px}
+.team-hero{text-align:center;margin:56px 0 80px}
 .team-hero h1{font-size:56px;font-weight:300;margin:0 0 24px;letter-spacing:.4px}
 .team-hero .place,.team-hero .points{font-size:30px;font-weight:300;line-height:1.55}
-.team-hero .muted{font-size:22px;color:var(--muted)}
 h2{font-size:27px;font-weight:400;margin:0 0 18px}
 .members{width:100%;border-collapse:collapse;margin:0 0 38px}
-.members th{text-align:left;padding:10px 22px 14px;font-size:17px;color:#f0f2f5;font-weight:700}
-.members td{padding:19px 22px;font-size:18px;color:#f0f2f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.members th{text-align:left;padding:10px 22px 14px;font-size:17px;color:var(--text);font-weight:700}
+.members td{padding:19px 22px;font-size:18px;color:var(--text);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .members tbody tr:nth-child(odd) td{background:var(--panel)}
+.members tbody tr:hover td{background:var(--hover)}
 .members th:last-child,.members td:last-child{text-align:right;width:24%}
 .members a{color:var(--link);text-decoration:none}
 .members a:hover{text-decoration:underline}
+.members.awards th:last-child,.members.awards td:last-child{text-align:left;width:auto}
 .list-table{width:100%;border-collapse:separate;border-spacing:0 2px;margin:14px 0 30px}
-.list-table th{text-align:left;padding:8px 16px;font-size:13px;color:#cfd4da;font-weight:600}
+.list-table th{text-align:left;padding:8px 16px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .list-table td{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 16px;font-size:14px}
-.list-table td:first-child{border-left:1px solid var(--line)}
-.list-table td:last-child{border-right:1px solid var(--line)}
+.list-table td:first-child{border-left:1px solid var(--line);border-radius:6px 0 0 6px}
+.list-table td:last-child{border-right:1px solid var(--line);border-radius:0 6px 6px 0}
 .list-table tr:nth-child(even) td{background:var(--panel2)}
+.list-table tbody tr:hover td{background:var(--hover)}
 .list-table a{color:var(--link);text-decoration:none}
 .list-table a:hover{text-decoration:underline}
-.filter{width:100%;max-width:420px;margin:6px 0 16px;padding:11px 14px;border:1px solid var(--line);border-radius:7px;background:#1f2329;color:var(--text);font:inherit;font-size:14px;outline:none}
-.filter:focus{border-color:#5b6673}
-.card{background:#1f2329;border:1px solid var(--line);border-radius:9px;padding:22px 24px;margin:18px 0}
-.card p{margin:0 0 12px;color:#cfd4da}
-.card code{background:#23262b;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:14px;color:#e8eaed}
+.list-table.teams th:nth-child(1),.list-table.teams td:nth-child(1){width:10%}
+.list-table.teams th:nth-child(2),.list-table.teams td:nth-child(2){width:9%}
+.list-table.teams th:nth-child(3),.list-table.teams td:nth-child(3){width:10%}
+.list-table.teams th:nth-child(4),.list-table.teams td:nth-child(4){width:11%}
+.list-table.teams th:nth-child(6),.list-table.teams td:nth-child(6){width:16%}
+.list-table.users th:nth-child(1),.list-table.users td:nth-child(1){width:23%}
+.list-table.users th:nth-child(2),.list-table.users td:nth-child(2){width:9%}
+.list-table.users th:nth-child(3),.list-table.users td:nth-child(3){width:15%}
+.list-table.users th:nth-child(5),.list-table.users td:nth-child(5){width:10%}
+.list-table tr[hidden]{display:none}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}
+.filter{flex:1 1 320px;max-width:420px;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit;font-size:14px;outline:none}
+.filter::placeholder{color:var(--dim)}
+.filter:focus{border-color:var(--dim);box-shadow:0 0 0 3px rgba(110,168,232,.16)}
+.count{color:var(--dim);font-size:13px}
+.empty{display:none;padding:26px 4px;color:var(--muted);font-size:15px}
+.empty.show{display:block}
+.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid currentColor;margin-right:4px;line-height:1.5}
+.chip.gold{color:var(--gold)}
+.chip.silver{color:var(--silver)}
+.chip.bronze{color:var(--bronze)}
+.chip.none{color:var(--dim);border:0;padding:0;font-weight:400;letter-spacing:0;text-transform:none;font-size:14px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:18px 0}
+.card p{margin:0 0 12px;color:var(--muted);line-height:1.65}
 .card p:last-child{margin-bottom:0}
-.members.awards th:last-child,.members.awards td:last-child{text-align:left;width:auto}
-.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.card strong{color:var(--text)}
+.card code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:13px;color:var(--text)}
+.teamnav{display:flex;justify-content:space-between;gap:16px;margin:44px 0 0;padding-top:22px;border-top:1px solid var(--line);font-size:15px}
+.teamnav a{color:var(--muted);text-decoration:none}
+.teamnav a:hover{color:var(--text)}
+.spark-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:18px 20px 12px;margin:0 0 34px}
+.spark-card .head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:0 0 10px;flex-wrap:wrap}
+.spark-card h2{font-size:17px;margin:0;font-weight:700;letter-spacing:.02em}
+.spark-card .note{font-size:12.5px}
+svg.spark{display:block;width:100%;height:auto}
+.spark-card svg.spark{aspect-ratio:940/200}
+.spark-card .only-narrow svg.spark{aspect-ratio:358/208}
+.spark .sgrid{stroke:var(--grid);stroke-width:1;opacity:.5}
+.spark .sline{fill:none;stroke:var(--c);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.spark .spt{fill:var(--c)}
+.spark .saxis{fill:var(--axis-dim);font-size:11px}
+html[data-theme="light"] .spark .sline{stroke:var(--cl)}
+html[data-theme="light"] .spark .spt{fill:var(--cl)}
+.foot{max-width:var(--maxw);margin:0 auto;padding:26px var(--pad) 46px;color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--text)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:4px}
+
 @media (min-width:1100px){
-  main.wrap{max-width:1560px;padding:22px 30px 44px}
   .chart-card{padding:14px 18px 6px}
   .legend{overflow:visible}
-  .legend .items{flex:1 1 100%;flex-wrap:wrap;gap:8px 22px}
+  .legend .items{flex:1 1 100%;flex-wrap:wrap;gap:6px 16px}
   .legend .item.hide{display:flex}
   .legend .pager{display:none}
   .team-hero{margin:44px 0 64px}
+  .scoreboard thead th{position:sticky;top:56px;background:var(--bg);z-index:5;padding-top:14px}
+}
+@media (max-width:1099px){
+  :root{--maxw:1100px;--pad:22px}
+}
+@media (max-width:1200px){
+  .right{gap:18px}
+  .right .lbl{display:none}
 }
 @media (max-width:820px){
-  .topbar .wrap{height:auto;padding:14px 18px;flex-wrap:wrap;gap:0}
+  :root{--pad:14px}
+  .topbar .wrap{height:auto;min-height:62px;padding:10px var(--pad);flex-wrap:wrap;gap:0}
   .links,.right{display:none}
-  .brand{font-size:29px;font-weight:600}
-  .menu-btn{display:block}
-  body.menu-open .links{display:flex;flex-direction:column;align-items:flex-start;gap:0;flex:0 0 100%;padding:6px 0 4px}
-  body.menu-open .links a{padding:9px 0;font-size:15px}
-  main.wrap{padding:12px 12px 28px}
+  .brand{font-size:28px;font-weight:600}
+  .menu-btn{display:block;order:1}
+  .links,.right{order:2}
+  body.menu-open .links{display:flex;flex-direction:column;align-items:flex-start;gap:0;flex:0 0 100%;padding:8px 0 2px}
+  body.menu-open .links a{padding:10px 0;font-size:16px;width:100%}
+  body.menu-open .right{display:flex;flex:0 0 100%;flex-wrap:wrap;gap:14px 20px;margin:6px 0 0;padding:14px 0 8px;border-top:1px solid var(--line);font-size:15px}
+  main.wrap{padding:12px var(--pad) 30px}
+  .only-wide{display:none}
+  .only-narrow{display:block}
   .chart-card{padding:6px 6px 2px;border-radius:8px}
-  /* the plot box is wide, so on a phone every mark is drawn in larger user
-     units to land on the same pixel size the narrow layout had */
-  #chart .axis{font-size:32px}
-  #chart .grid,#chart .tick{stroke-width:2}
-  #chart .line{stroke-width:8}
-  #chart .pt{r:13px;stroke-width:2}
-  #chart .pt-in{r:6.4px}
-  #tip .box{x:-60px;width:120px;height:44px}
-  #tip text{font-size:26px}
-  .legend{gap:8px;padding:4px 2px 8px}
-  .legend .items{gap:9px}
-  .legend .item{font-size:11.5px;gap:5px}
-  .legend .lolli{width:25px}
+  .legend{gap:6px;padding:6px 2px 8px}
+  .legend .items{gap:8px}
+  .legend .item{font-size:11.5px;gap:4px}
+  .legend .lolli{width:22px}
   .legend .lolli i{width:12px;height:12px;margin-left:-6px;top:2px;border-width:3px}
   .legend .lolli::before{top:7px}
-  .legend .pager{gap:2px;font-size:10.5px}
-  .legend .pager button{font-size:13px;padding:3px}
-  .scoreboard th{padding:0 16px 12px;font-size:19px}
-  .scoreboard td{padding:22px 16px;font-size:21px}
-  .team-hero{margin:36px 0 58px}
+  .legend .pager{gap:1px;font-size:10.5px}
+  .legend .pager button{font-size:13px;padding:4px 3px}
+  .scoreboard th{padding:0 14px 12px;font-size:17px}
+  .scoreboard td{padding:18px 14px;font-size:19px}
+  .team-hero{margin:34px 0 52px}
   .team-hero h1{font-size:44px;margin-bottom:18px}
   .team-hero .place,.team-hero .points{font-size:25px}
-  .team-hero .muted{font-size:19px}
-  .members td{font-size:14px;padding:13px 12px}
-  .members th{padding:6px 12px}
-  .members th:nth-child(3),.members td:nth-child(3){display:none}
+  .members td{font-size:15px;padding:14px 12px}
+  .members th{padding:6px 12px;font-size:15px}
+  .members th:last-child,.members td:last-child{width:28%}
   h2{font-size:23px}
   .pagehead h1{font-size:25px}
+  .pagehead{margin:22px 0 10px}
+  .filter{max-width:none;flex:1 1 100%}
+  .list-table{border-spacing:0 8px}
+  .list-table thead{display:none}
+  .list-table,.list-table tbody{display:block}
+  .list-table tr{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .list-table td{display:flex;justify-content:space-between;gap:14px;border:0;border-radius:0!important;background:transparent!important;padding:9px 14px;font-size:14px;text-align:right}
+  .list-table td::before{content:attr(data-l);color:var(--dim);font-size:12px;letter-spacing:.04em;text-transform:uppercase;text-align:left;flex:none}
+  .list-table tr:nth-child(even) td{background:transparent!important}
+  .list-table tbody tr+tr{margin-top:8px}
+  .teamnav{font-size:13.5px}
+  .foot{flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="index.html">IJCO 2025</a>
-<nav class="links">
-<a href="users.html" class="on">Users</a>
-<a href="teams.html" class="">Teams</a>
-<a href="index.html" class="">Scoreboard</a>
-<a href="challenges.html" class="">Challenges</a>
+<nav class="links" aria-label="Main">
+<a href="users.html" aria-current="page">Users</a>
+<a href="teams.html">Teams</a>
+<a href="index.html">Scoreboard</a>
+<a href="challenges.html">Challenges</a>
 </nav>
 <div class="right">
-<span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22Zm7.3-5.5L18 15.2v-4.4c0-2.6-1.6-4.8-3.9-5.7V4.2a2.1 2.1 0 1 0-4.2 0v.9C7.6 6 6 8.2 6 10.8v4.4l-1.3 1.3v1h14.6v-1Z"/></svg>Notifications</span>
-<span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 11.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Zm8.8 0a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8ZM2 18.6v-1.4c0-2.6 3.5-4.8 6.6-4.8s6.6 2.2 6.6 4.8v1.4H2Zm14.2-.6v-1c0-1.5-.6-2.8-1.6-3.9 2.8.2 5.8 2.1 5.8 4.5v1.2h-4.2Z"/></svg>Team</span>
-<span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.4a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2ZM5.9 18a7.6 7.6 0 0 1 12.2 0 8 8 0 0 1-12.2 0Z"/></svg>Profile</span>
-<span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 2h2.8l.4 2.3c.6.2 1.2.5 1.7.9l2.2-.9 2 2.4-1.6 1.8c.1.3.2.7.2 1.1l2.3.9-.9 2.8-2.3-.4c-.4.6-.9 1.1-1.4 1.5l.6 2.3-2.7 1.2-1.5-1.9h-.7l-1.5 1.9-2.7-1.2.6-2.3c-.5-.4-1-1-1.4-1.5l-2.3.4-.9-2.8 2.3-.9c0-.4.1-.8.2-1.1L3.5 6.7l2-2.4 2.2.9c.5-.4 1.1-.7 1.7-.9L10.6 2ZM12 8.9a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z"/></svg>Settings</span>
-<span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.6h7.4v2.2H6.2v12.4h5.2v2.2H4V3.6Zm11.2 3.1 5.4 4.4-5.4 4.4v-3H9.1v-2.8h6.5V6.7Z"/></svg></span>
-<span class="item"><svg class="lang" viewBox="0 0 26 18" aria-hidden="true"><rect x="1" y="1" width="24" height="16" rx="3.5"/><text x="13" y="13" text-anchor="middle">A文</text></svg><i class="caret"></i></span>
-<span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.6a9.4 9.4 0 1 0 8.4 13.6A7.8 7.8 0 0 1 13 2.6Z"/></svg></span>
+<button class="item" type="button" data-pop="pop-notif" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22Zm7.3-5.5L18 15.2v-4.4c0-2.6-1.6-4.8-3.9-5.7V4.2a2.1 2.1 0 1 0-4.2 0v.9C7.6 6 6 8.2 6 10.8v4.4l-1.3 1.3v1h14.6v-1Z"/></svg><span class="lbl">Notifications</span></button>
+<a class="item" href="teams/5/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 11.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Zm8.8 0a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8ZM2 18.6v-1.4c0-2.6 3.5-4.8 6.6-4.8s6.6 2.2 6.6 4.8v1.4H2Zm14.2-.6v-1c0-1.5-.6-2.8-1.6-3.9 2.8.2 5.8 2.1 5.8 4.5v1.2h-4.2Z"/></svg><span class="lbl">Team</span></a>
+<a class="item" href="users.html#eldar-hamidov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.4a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2ZM5.9 18a7.6 7.6 0 0 1 12.2 0 8 8 0 0 1-12.2 0Z"/></svg><span class="lbl">Profile</span></a>
+<button class="item" type="button" data-pop="pop-settings" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 2h2.8l.4 2.3c.6.2 1.2.5 1.7.9l2.2-.9 2 2.4-1.6 1.8c.1.3.2.7.2 1.1l2.3.9-.9 2.8-2.3-.4c-.4.6-.9 1.1-1.4 1.5l.6 2.3-2.7 1.2-1.5-1.9h-.7l-1.5 1.9-2.7-1.2.6-2.3c-.5-.4-1-1-1.4-1.5l-2.3.4-.9-2.8 2.3-.9c0-.4.1-.8.2-1.1L3.5 6.7l2-2.4 2.2.9c.5-.4 1.1-.7 1.7-.9L10.6 2ZM12 8.9a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z"/></svg><span class="lbl">Settings</span></button>
+<a class="item" href="https://steamahead.simcc.org/ijco-results/" target="_blank" rel="noopener" aria-label="Official results on simcc.org" title="Official results on simcc.org"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.6h7.4v2.2H6.2v12.4h5.2v2.2H4V3.6Zm11.2 3.1 5.4 4.4-5.4 4.4v-3H9.1v-2.8h6.5V6.7Z"/></svg></a>
+<button class="item" type="button" data-pop="pop-lang" aria-expanded="false" aria-haspopup="true"><svg class="lang" viewBox="0 0 26 18" aria-hidden="true"><rect x="1" y="1" width="24" height="16" rx="3.5"/><text x="13" y="13" text-anchor="middle">A文</text></svg><i class="caret"></i></button>
+<button class="item" type="button" id="theme-btn" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.6a9.4 9.4 0 1 0 8.4 13.6A7.8 7.8 0 0 1 13 2.6Z"/></svg></button>
 </div>
-<button class="menu-btn" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+<button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><i></i><i></i><i></i></button>
 </div></header>
-<main class="wrap">
+<div class="pop" id="pop-notif" hidden>
+<h4>Notifications</h4>
+<p>This is a frozen snapshot of the IJCO 2025 scoreboard. There is nothing new to notify — the competition ended on 30 July 2025.</p>
+<a href="index.html">Back to the scoreboard</a>
+</div>
+<div class="pop" id="pop-settings" hidden>
+<h4>Settings</h4>
+<p>Appearance</p>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-set="dark" aria-pressed="true">Dark</button>
+<button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+</div>
+<p><a href="index.html">Reset the scoreboard view</a></p>
+</div>
+<div class="pop" id="pop-lang" hidden>
+<h4>Language</h4>
+<div class="row"><b>English</b> · current</div>
+<p>Only the English interface of the original was captured in the screenshots, so this archive stays in English.</p>
+</div>
+<main class="wrap" id="main">
 <div class="pagehead"><h1>Users</h1><span class="note">73 participants</span></div>
-<p class="note">Names, teams, countries, schools and individual awards are from the official IJCO 2025 results spreadsheet. Individual scores were not part of the published screenshots.</p>
-<input class="filter" id="user-filter" type="search" placeholder="Filter by name, team, country or school" aria-label="Filter users">
-<table class="list-table" id="users-table"><thead><tr><th>User Name</th><th>Team</th><th>Country</th><th>School</th><th>Award</th></tr></thead><tbody><tr id="keenan-grant-halim"><td>KEENAN GRANT HALIM</td><td><a href="teams/1/">T18</a></td><td>Indonesia</td><td>XIN ZHONG SCHOOL</td><td>Gold</td></tr><tr id="grace-mischelle-tjiptoning"><td>GRACE MISCHELLE TJIPTONING</td><td><a href="teams/1/">T18</a></td><td>Indonesia</td><td>LILIN BANGSA INTERCULTURAL SCHOOL</td><td>Gold</td></tr><tr id="richardo-jayden-wiguna"><td>RICHARDO JAYDEN WIGUNA</td><td><a href="teams/1/">T18</a></td><td>Indonesia</td><td>STELLA GRACIA SCHOOL BANDAR LAMPUNG</td><td>Gold</td></tr><tr id="erik-ivan-piza-lopez"><td>ERIK IVAN PIZA LOPEZ</td><td><a href="teams/2/">T16</a></td><td>Mexico</td><td>CENTRO DE DESARROLLO INTEGRAL ARBOLEDAS</td><td>Silver</td></tr><tr id="david-faithe-iyawan"><td>DAVID FAITHE IYAWAN</td><td><a href="teams/2/">T16</a></td><td>Indonesia</td><td>MAWAR SHARON CHRISTIAN SCHOOL</td><td>Silver</td></tr><tr id="angel-khin-maung-htwe"><td>ANGEL KHIN MAUNG HTWE</td><td><a href="teams/2/">T16</a></td><td>Myanmar</td><td>KINGS YANGON INTERNATIONAL SCHOOL</td><td>Silver</td></tr><tr id="mohannad-hussam-ghazi-hudaib"><td>MOHANNAD HUSSAM GHAZI HUDAIB</td><td><a href="teams/2/">T16</a></td><td>Jordan</td><td>KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td>Silver</td></tr><tr id="pranav-vadugapalayam-saravanamoorthi"><td>PRANAV VADUGAPALAYAM SARAVANAMOORTHI</td><td><a href="teams/2/">T16</a></td><td>Singapore</td><td>KINDLE KIDS INTERNATIONAL SCHOOL</td><td>Silver</td></tr><tr id="sia-eu-jin"><td>SIA EU JIN</td><td><a href="teams/3/">T01</a></td><td>Malaysia</td><td>AUSTIN HEIGHTS INTERNATIONAL SCHOOL-JOHOR</td><td>Silver</td></tr><tr id="ja-far-mutaz-naji-aburadi"><td>JA&#x27;FAR MUTAZ NAJI ABURADI</td><td><a href="teams/3/">T01</a></td><td>Jordan</td><td>KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td>Silver</td></tr><tr id="ma-yuchen"><td>MA YUCHEN</td><td><a href="teams/3/">T01</a></td><td>Singapore</td><td>NUS HIGH SCHOOL OF MATHEMATICS AND SCIENCE</td><td>Silver</td></tr><tr id="sai-han-myo-shane"><td>SAI HAN MYO SHANE</td><td><a href="teams/3/">T01</a></td><td>Myanmar</td><td>NELSON INTERNATIONAL EDUCATION CENTER (NIEC)</td><td>Silver</td></tr><tr id="sebastian-harry-arsena"><td>SEBASTIAN HARRY ARSENA</td><td><a href="teams/4/">T03</a></td><td>Indonesia</td><td>GLOBAL SEVILLA PULOMAS</td><td>Silver</td></tr><tr id="jonathan-wong-wei-shan"><td>JONATHAN WONG WEI SHAN</td><td><a href="teams/4/">T03</a></td><td>Malaysia</td><td>SRI KDU INTERNATIONAL SCHOOL, KOTA DAMANSARA-SELANGOR</td><td>Silver</td></tr><tr id="caleb-koh"><td>CALEB KOH</td><td><a href="teams/4/">T03</a></td><td>Singapore</td><td>CHUNG CHENG HIGH SCHOOL (MAIN)</td><td>Silver</td></tr><tr id="abdurakhimov-yusufbek"><td>ABDURAKHIMOV YUSUFBEK</td><td><a href="teams/4/">T03</a></td><td>Uzbekistan</td><td>LIDER BOLALAR MAKTABI</td><td>Silver</td></tr><tr id="tristan-emiliano-lizarraga-navarro"><td>TRISTAN EMILIANO LIZARRAGA NAVARRO</td><td><a href="teams/5/">T04</a></td><td>Mexico</td><td>ESCUELA SECUNDARIA TECNICA 74</td><td>—</td></tr><tr id="jayvohn-princeton-santoso"><td>JAYVOHN PRINCETON SANTOSO</td><td><a href="teams/5/">T04</a></td><td>Indonesia</td><td>LITTLE SUN SCHOOL SURABAYA</td><td>—</td></tr><tr id="eldar-hamidov"><td>ELDAR HAMIDOV</td><td><a href="teams/5/">T04</a></td><td>Azerbaijan</td><td>SECONDARY SCHOOL NUMBER 29 SUMGAIT</td><td>—</td></tr><tr id="ahmad-yousef-a-elhmouz"><td>AHMAD YOUSEF A. ELHMOUZ</td><td><a href="teams/5/">T04</a></td><td>Jordan</td><td>KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td>—</td></tr><tr id="rashi-pandya"><td>RASHI PANDYA</td><td><a href="teams/6/">T12</a></td><td>Indonesia</td><td>ACG SCHOOL JAKARTA</td><td>Bronze</td></tr><tr id="luis-fernando-ayala-aragon"><td>LUIS FERNANDO AYALA ARAGON</td><td><a href="teams/6/">T12</a></td><td>Mexico</td><td>COLEGIO DE ESTUDIO CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE JALISCO PLANTEL ZAPOPAN SANTA MARGARITA</td><td>Bronze</td></tr><tr id="abedalaziz-mohammad-saeed-mohammad-alzghoul"><td>ABEDALAZIZ MOHAMMAD SAEED MOHAMMAD ALZGHOUL</td><td><a href="teams/6/">T12</a></td><td>Jordan</td><td>IBN AL-AMEED SECONDARY SCHOOL FOR BOYS</td><td>Bronze</td></tr><tr id="foo-yong-en"><td>FOO YONG EN</td><td><a href="teams/6/">T12</a></td><td>Singapore</td><td>ZHENGHUA SECONDARY SCHOOL</td><td>Bronze</td></tr><tr id="korobitskii-geogrii"><td>KOROBITSKII GEOGRII</td><td><a href="teams/7/">T07</a></td><td>Russia</td><td>EIN&amp;STEIN SCHOOL</td><td>Bronze</td></tr><tr id="kota-takikawa"><td>KOTA TAKIKAWA</td><td><a href="teams/7/">T07</a></td><td>Singapore</td><td>ANGLO-CHINESE SCHOOL (INTERNATIONAL) SINGAPORE</td><td>Bronze</td></tr><tr id="sohaib-abdalnaser-sabri-qunaibi"><td>SOHAIB ABDALNASER SABRI QUNAIBI</td><td><a href="teams/7/">T07</a></td><td>Jordan</td><td>KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td>Bronze</td></tr><tr id="isaias-gorocica-elizondo"><td>ISAIAS GOROCICA ELIZONDO</td><td><a href="teams/7/">T07</a></td><td>Mexico</td><td>CENTRO EDUCATIVO PARA ALUMNOS DE ALTAS CAPACIDADES NO 1</td><td>Bronze</td></tr><tr id="omar-ahmad-ramadan-khaireddin"><td>OMAR AHMAD RAMADAN KHAIREDDIN</td><td><a href="teams/8/">T09</a></td><td>Jordan</td><td>KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td>Gold</td></tr><tr id="bradley-vincenzo-halim"><td>BRADLEY VINCENZO HALIM</td><td><a href="teams/8/">T09</a></td><td>Indonesia</td><td>IPH SCHOOLS EAST CAMPUS</td><td>Gold</td></tr><tr id="abraham-rodriguez-martinez"><td>ABRAHAM RODRIGUEZ MARTINEZ</td><td><a href="teams/8/">T09</a></td><td>Mexico</td><td>ESCUELA PREPARATORIA DE TONALA DRA. RUTH PADILLA MUNOZ</td><td>Gold</td></tr><tr id="lucas-freitas-vieira"><td>LUCAS FREITAS VIEIRA</td><td><a href="teams/8/">T09</a></td><td>Brazil</td><td>COLEGIO LUMNI</td><td>Gold</td></tr><tr id="odilov-abdugani"><td>ODILOV ABDUGANI</td><td><a href="teams/10/">T14</a></td><td>Uzbekistan</td><td>LIDER BOLALAR MAKTABI</td><td>Bronze</td></tr><tr id="lin-jian-le-javier"><td>LIN JIAN LE JAVIER</td><td><a href="teams/10/">T14</a></td><td>Singapore</td><td>HWA CHONG INSTITUTION</td><td>Bronze</td></tr><tr id="bashar-sohail-ali-alsawalqah"><td>BASHAR SOHAIL ALI ALSAWALQAH</td><td><a href="teams/10/">T14</a></td><td>Jordan</td><td>KING ABDULLAH II SCHOOL FOR EXCELLENCE - TAFILAH</td><td>Bronze</td></tr><tr id="jorge-mateo-garcia-garcia"><td>JORGE MATEO GARCIA GARCIA</td><td><a href="teams/10/">T14</a></td><td>Mexico</td><td>CENTRO EDUCATIVO PARA ALUMNOS DE ALTAS CAPACIDADES NO 1</td><td>Bronze</td></tr><tr id="felicia-kaware"><td>FELICIA KAWARE</td><td><a href="teams/9/">T06</a></td><td>Singapore</td><td>CEDAR GIRLS&#x27; SECONDARY SCHOOL</td><td>Bronze</td></tr><tr id="nyoman-satria-wirya-naradhipa"><td>NYOMAN SATRIA WIRYA NARADHIPA</td><td><a href="teams/9/">T06</a></td><td>Indonesia</td><td>SEKOLAH BOGOR RAYA</td><td>Bronze</td></tr><tr id="chengjun-han"><td>CHENGJUN HAN</td><td><a href="teams/9/">T06</a></td><td>Malaysia</td><td>AUSTRALIAN INTERNATIONAL SCHOOL MALAYSIA-SELANGOR</td><td>Bronze</td></tr><tr id="hadi-sebastian-santamaria-meza"><td>HADI SEBASTIAN SANTAMARIA MEZA</td><td><a href="teams/9/">T06</a></td><td>Mexico</td><td>CENTRO EDUCATIVO PARA ALUMNOS DE ALTAS CAPACIDADES NO 1</td><td>Bronze</td></tr><tr id="bagoes-satrio-djajoesman"><td>BAGOES SATRIO DJAJOESMAN</td><td><a href="teams/12/">T02</a></td><td>Indonesia</td><td>MENTARI INTERCULTURAL SCHOOL JAKARTA</td><td>—</td></tr><tr id="nicholas-wong-wei-hsien"><td>NICHOLAS WONG WEI HSIEN</td><td><a href="teams/12/">T02</a></td><td>Malaysia</td><td>SRI KDU INTERNATIONAL SCHOOL, KOTA DAMANSARA-SELANGOR</td><td>—</td></tr><tr id="kamal-gadirli"><td>KAMAL GADIRLI</td><td><a href="teams/12/">T02</a></td><td>Azerbaijan</td><td>BAKU EUROPEAN LYCEUM</td><td>—</td></tr><tr id="gauss-becerra-reynoso"><td>GAUSS BECERRA REYNOSO</td><td><a href="teams/12/">T02</a></td><td>Mexico</td><td>CENTRO DE DESARROLLO INTEGRAL ARBOLEDAS</td><td>—</td></tr><tr id="juliano-spadoni-melecchi-freitas"><td>JULIANO SPADONI MELECCHI FREITAS</td><td><a href="teams/11/">T11</a></td><td>Brazil</td><td>COLEGIO FARROUPILHA DE PORTO ALEGRE</td><td>Bronze</td></tr><tr id="viriya-monggallano-tanjaya"><td>VIRIYA MONGGALLANO TANJAYA</td><td><a href="teams/11/">T11</a></td><td>Indonesia</td><td>SEKOLAH TERPADU PAHOA</td><td>Bronze</td></tr><tr id="romina-phoutharaksa-douangmala"><td>ROMINA PHOUTHARAKSA DOUANGMALA</td><td><a href="teams/11/">T11</a></td><td>Laos</td><td>PANYATHIP BRITISH INTERNATIONAL SCHOOL</td><td>Bronze</td></tr><tr id="wan-zahin-syafiqhah-binti-abdul-fattah"><td>WAN ZAHIN SYAFIQHAH BINTI ABDUL FATTAH</td><td><a href="teams/11/">T11</a></td><td>Malaysia</td><td>KOLEJ POLY-TECH MARA ALOR SETAR-KEDAH</td><td>Bronze</td></tr><tr id="kyanra-altaira-hubie-hartadi"><td>KYANRA ALTAIRA HUBIE HARTADI</td><td><a href="teams/13/">T05</a></td><td>Indonesia</td><td>MENTARI INTERCULTURAL SCHOOL JAKARTA</td><td>—</td></tr><tr id="prajna-viriya-setio"><td>PRAJNA VIRIYA SETIO</td><td><a href="teams/13/">T05</a></td><td>Indonesia</td><td>BINA TUNAS BANGSA SCHOOL</td><td>—</td></tr><tr id="itzayana-corazon-de-maria-perezgarza-flores"><td>ITZAYANA CORAZON DE MARIA PEREZGARZA FLORES</td><td><a href="teams/13/">T05</a></td><td>Mexico</td><td>CENTRO DE ENSENANZA TECNICA INDUSTRIAL</td><td>—</td></tr><tr id="jenna-wong"><td>JENNA WONG</td><td><a href="teams/13/">T05</a></td><td>Singapore</td><td>DUNMAN HIGH SCHOOL</td><td>—</td></tr><tr id="islam-taysseer-zaidan-masoudi"><td>ISLAM TAYSSEER ZAIDAN MASOUDI</td><td><a href="teams/14/">T08</a></td><td>Jordan</td><td>KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td>—</td></tr><tr id="aisyah-almaghina-manarina"><td>AISYAH ALMAGHINA MANARINA</td><td><a href="teams/14/">T08</a></td><td>Indonesia</td><td>SMP LABSCHOOL KEBAYORAN</td><td>—</td></tr><tr id="ng-shi-han"><td>NG SHI HAN</td><td><a href="teams/14/">T08</a></td><td>Singapore</td><td>RAFFLES GIRLS&#x27; SCHOOL (SECONDARY)</td><td>—</td></tr><tr id="diego-hernandez-perez"><td>DIEGO HERNANDEZ PEREZ</td><td><a href="teams/14/">T08</a></td><td>Mexico</td><td>DEPTO DE ELECTRONICA SISTEMAS E INFORMATICA</td><td>—</td></tr><tr id="junhao-huang"><td>JUNHAO HUANG</td><td><a href="teams/15/">T17</a></td><td>China</td><td>BASIS INTERNATIONAL SCHOOL SHENZHEN</td><td>—</td></tr><tr id="oh-wen-yu"><td>OH WEN YU</td><td><a href="teams/15/">T17</a></td><td>Singapore</td><td>YUSOF ISHAK SECONDARY SCHOOL</td><td>—</td></tr><tr id="ian-keh"><td>IAN KEH</td><td><a href="teams/15/">T17</a></td><td>Malaysia</td><td>SRI KDU INTERNATIONAL SCHOOL-PENANG</td><td>—</td></tr><tr id="omar-hernandez-perez"><td>OMAR HERNANDEZ PEREZ</td><td><a href="teams/15/">T17</a></td><td>Mexico</td><td>COLEGIO MORELOS DE TEPATITLAN BACHILLERATO</td><td>—</td></tr><tr id="sanad-taha-eliyyan-alquaisi"><td>SANAD TAHA ELIYYAN ALQUAISI</td><td><a href="teams/15/">T17</a></td><td>Jordan</td><td>KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td>—</td></tr><tr id="kingsley-hin-yiu-lim"><td>KINGSLEY HIN YIU LIM</td><td><a href="teams/16/">T10</a></td><td>Australia</td><td>SYDNEY TECHNICAL HIGH SCHOOL</td><td>—</td></tr><tr id="akia-abipraya-pangesdiyanto"><td>AKIA ABIPRAYA PANGESDIYANTO</td><td><a href="teams/16/">T10</a></td><td>Indonesia</td><td>SEKOLAH BOGOR RAYA</td><td>—</td></tr><tr id="jose-antonio-cervantes-contreras"><td>JOSE ANTONIO CERVANTES CONTRERAS</td><td><a href="teams/16/">T10</a></td><td>Mexico</td><td>ITESM CAMPUS GUADALAJARA</td><td>—</td></tr><tr id="mohammad-ra-ed-d-yab-alhloul"><td>MOHAMMAD RA&#x27;ED D&#x27;YAB ALHLOUL</td><td><a href="teams/16/">T10</a></td><td>Jordan</td><td>KING ABDULLAH II SCHOOL FOR EXCELLENCE - TAFILAH</td><td>—</td></tr><tr id="kier-laurenz-alfonso"><td>KIER LAURENZ ALFONSO</td><td><a href="teams/17/">T13</a></td><td>Singapore</td><td>INVICTUS INTERNATIONAL SCHOOL - CENTRIUM SQUARE</td><td>—</td></tr><tr id="james-johnson-chow"><td>JAMES JOHNSON CHOW</td><td><a href="teams/17/">T13</a></td><td>Indonesia</td><td>MAWAR SHARON CHRISTIAN SCHOOL</td><td>—</td></tr><tr id="chang-hua-keat"><td>CHANG HUA KEAT</td><td><a href="teams/17/">T13</a></td><td>Malaysia</td><td>CHUNG LING HIGH SCHOOL-PULAU PINANG</td><td>—</td></tr><tr id="ander-david-curiel-cervantes"><td>ANDER DAVID CURIEL CERVANTES</td><td><a href="teams/17/">T13</a></td><td>Mexico</td><td>CENTRO DE DESARROLLO INTEGRAL ARBOLEDAS</td><td>—</td></tr><tr id="maria-valentina-sutillo-gaiotto"><td>MARIA VALENTINA SUTILLO GAIOTTO</td><td><a href="teams/18/">T15</a></td><td>Brazil</td><td>COLEGIO CLQ</td><td>—</td></tr><tr id="yug-gandhi"><td>YUG GANDHI</td><td><a href="teams/18/">T15</a></td><td>India</td><td>KC JUNIOR COLLEGE</td><td>—</td></tr><tr id="lemuel-lucas-leann"><td>LEMUEL LUCAS LEANN</td><td><a href="teams/18/">T15</a></td><td>Singapore</td><td>HOMESCHOOL</td><td>—</td></tr><tr id="osiris-contreras-garcia"><td>OSIRIS CONTRERAS GARCIA</td><td><a href="teams/18/">T15</a></td><td>Mexico</td><td>ESCUELA SECUNDARIA TECNICA 30</td><td>—</td></tr></tbody></table>
+<div class="toolbar">
+<input class="filter" id="filter" type="search" placeholder="Filter by name, team, country or school" aria-label="Filter users">
+<span class="count" id="count">73 results</span>
+</div>
+<table class="list-table users" id="list"><thead><tr><th>User Name</th><th>Team</th><th>Country</th><th>School</th><th>Award</th></tr></thead>
+<tbody><tr id="keenan-grant-halim"><td data-l="User">KEENAN GRANT HALIM</td><td data-l="Team"><a href="teams/1/">T18</a></td><td data-l="Country">Indonesia</td><td data-l="School">XIN ZHONG SCHOOL</td><td data-l="Award"><span class="chip gold">Gold</span></td></tr><tr id="grace-mischelle-tjiptoning"><td data-l="User">GRACE MISCHELLE TJIPTONING</td><td data-l="Team"><a href="teams/1/">T18</a></td><td data-l="Country">Indonesia</td><td data-l="School">LILIN BANGSA INTERCULTURAL SCHOOL</td><td data-l="Award"><span class="chip gold">Gold</span></td></tr><tr id="richardo-jayden-wiguna"><td data-l="User">RICHARDO JAYDEN WIGUNA</td><td data-l="Team"><a href="teams/1/">T18</a></td><td data-l="Country">Indonesia</td><td data-l="School">STELLA GRACIA SCHOOL BANDAR LAMPUNG</td><td data-l="Award"><span class="chip gold">Gold</span></td></tr><tr id="erik-ivan-piza-lopez"><td data-l="User">ERIK IVAN PIZA LOPEZ</td><td data-l="Team"><a href="teams/2/">T16</a></td><td data-l="Country">Mexico</td><td data-l="School">CENTRO DE DESARROLLO INTEGRAL ARBOLEDAS</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="david-faithe-iyawan"><td data-l="User">DAVID FAITHE IYAWAN</td><td data-l="Team"><a href="teams/2/">T16</a></td><td data-l="Country">Indonesia</td><td data-l="School">MAWAR SHARON CHRISTIAN SCHOOL</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="angel-khin-maung-htwe"><td data-l="User">ANGEL KHIN MAUNG HTWE</td><td data-l="Team"><a href="teams/2/">T16</a></td><td data-l="Country">Myanmar</td><td data-l="School">KINGS YANGON INTERNATIONAL SCHOOL</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="mohannad-hussam-ghazi-hudaib"><td data-l="User">MOHANNAD HUSSAM GHAZI HUDAIB</td><td data-l="Team"><a href="teams/2/">T16</a></td><td data-l="Country">Jordan</td><td data-l="School">KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="pranav-vadugapalayam-saravanamoorthi"><td data-l="User">PRANAV VADUGAPALAYAM SARAVANAMOORTHI</td><td data-l="Team"><a href="teams/2/">T16</a></td><td data-l="Country">Singapore</td><td data-l="School">KINDLE KIDS INTERNATIONAL SCHOOL</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="sia-eu-jin"><td data-l="User">SIA EU JIN</td><td data-l="Team"><a href="teams/3/">T01</a></td><td data-l="Country">Malaysia</td><td data-l="School">AUSTIN HEIGHTS INTERNATIONAL SCHOOL-JOHOR</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="ja-far-mutaz-naji-aburadi"><td data-l="User">JA&#x27;FAR MUTAZ NAJI ABURADI</td><td data-l="Team"><a href="teams/3/">T01</a></td><td data-l="Country">Jordan</td><td data-l="School">KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="ma-yuchen"><td data-l="User">MA YUCHEN</td><td data-l="Team"><a href="teams/3/">T01</a></td><td data-l="Country">Singapore</td><td data-l="School">NUS HIGH SCHOOL OF MATHEMATICS AND SCIENCE</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="sai-han-myo-shane"><td data-l="User">SAI HAN MYO SHANE</td><td data-l="Team"><a href="teams/3/">T01</a></td><td data-l="Country">Myanmar</td><td data-l="School">NELSON INTERNATIONAL EDUCATION CENTER (NIEC)</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="sebastian-harry-arsena"><td data-l="User">SEBASTIAN HARRY ARSENA</td><td data-l="Team"><a href="teams/4/">T03</a></td><td data-l="Country">Indonesia</td><td data-l="School">GLOBAL SEVILLA PULOMAS</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="jonathan-wong-wei-shan"><td data-l="User">JONATHAN WONG WEI SHAN</td><td data-l="Team"><a href="teams/4/">T03</a></td><td data-l="Country">Malaysia</td><td data-l="School">SRI KDU INTERNATIONAL SCHOOL, KOTA DAMANSARA-SELANGOR</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="caleb-koh"><td data-l="User">CALEB KOH</td><td data-l="Team"><a href="teams/4/">T03</a></td><td data-l="Country">Singapore</td><td data-l="School">CHUNG CHENG HIGH SCHOOL (MAIN)</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="abdurakhimov-yusufbek"><td data-l="User">ABDURAKHIMOV YUSUFBEK</td><td data-l="Team"><a href="teams/4/">T03</a></td><td data-l="Country">Uzbekistan</td><td data-l="School">LIDER BOLALAR MAKTABI</td><td data-l="Award"><span class="chip silver">Silver</span></td></tr><tr id="tristan-emiliano-lizarraga-navarro"><td data-l="User">TRISTAN EMILIANO LIZARRAGA NAVARRO</td><td data-l="Team"><a href="teams/5/">T04</a></td><td data-l="Country">Mexico</td><td data-l="School">ESCUELA SECUNDARIA TECNICA 74</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="jayvohn-princeton-santoso"><td data-l="User">JAYVOHN PRINCETON SANTOSO</td><td data-l="Team"><a href="teams/5/">T04</a></td><td data-l="Country">Indonesia</td><td data-l="School">LITTLE SUN SCHOOL SURABAYA</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="eldar-hamidov"><td data-l="User">ELDAR HAMIDOV</td><td data-l="Team"><a href="teams/5/">T04</a></td><td data-l="Country">Azerbaijan</td><td data-l="School">SECONDARY SCHOOL NUMBER 29 SUMGAIT</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="ahmad-yousef-a-elhmouz"><td data-l="User">AHMAD YOUSEF A. ELHMOUZ</td><td data-l="Team"><a href="teams/5/">T04</a></td><td data-l="Country">Jordan</td><td data-l="School">KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="rashi-pandya"><td data-l="User">RASHI PANDYA</td><td data-l="Team"><a href="teams/6/">T12</a></td><td data-l="Country">Indonesia</td><td data-l="School">ACG SCHOOL JAKARTA</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="luis-fernando-ayala-aragon"><td data-l="User">LUIS FERNANDO AYALA ARAGON</td><td data-l="Team"><a href="teams/6/">T12</a></td><td data-l="Country">Mexico</td><td data-l="School">COLEGIO DE ESTUDIO CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE JALISCO PLANTEL ZAPOPAN SANTA MARGARITA</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="abedalaziz-mohammad-saeed-mohammad-alzghoul"><td data-l="User">ABEDALAZIZ MOHAMMAD SAEED MOHAMMAD ALZGHOUL</td><td data-l="Team"><a href="teams/6/">T12</a></td><td data-l="Country">Jordan</td><td data-l="School">IBN AL-AMEED SECONDARY SCHOOL FOR BOYS</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="foo-yong-en"><td data-l="User">FOO YONG EN</td><td data-l="Team"><a href="teams/6/">T12</a></td><td data-l="Country">Singapore</td><td data-l="School">ZHENGHUA SECONDARY SCHOOL</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="korobitskii-geogrii"><td data-l="User">KOROBITSKII GEOGRII</td><td data-l="Team"><a href="teams/7/">T07</a></td><td data-l="Country">Russia</td><td data-l="School">EIN&amp;STEIN SCHOOL</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="kota-takikawa"><td data-l="User">KOTA TAKIKAWA</td><td data-l="Team"><a href="teams/7/">T07</a></td><td data-l="Country">Singapore</td><td data-l="School">ANGLO-CHINESE SCHOOL (INTERNATIONAL) SINGAPORE</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="sohaib-abdalnaser-sabri-qunaibi"><td data-l="User">SOHAIB ABDALNASER SABRI QUNAIBI</td><td data-l="Team"><a href="teams/7/">T07</a></td><td data-l="Country">Jordan</td><td data-l="School">KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="isaias-gorocica-elizondo"><td data-l="User">ISAIAS GOROCICA ELIZONDO</td><td data-l="Team"><a href="teams/7/">T07</a></td><td data-l="Country">Mexico</td><td data-l="School">CENTRO EDUCATIVO PARA ALUMNOS DE ALTAS CAPACIDADES NO 1</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="omar-ahmad-ramadan-khaireddin"><td data-l="User">OMAR AHMAD RAMADAN KHAIREDDIN</td><td data-l="Team"><a href="teams/8/">T09</a></td><td data-l="Country">Jordan</td><td data-l="School">KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td data-l="Award"><span class="chip gold">Gold</span></td></tr><tr id="bradley-vincenzo-halim"><td data-l="User">BRADLEY VINCENZO HALIM</td><td data-l="Team"><a href="teams/8/">T09</a></td><td data-l="Country">Indonesia</td><td data-l="School">IPH SCHOOLS EAST CAMPUS</td><td data-l="Award"><span class="chip gold">Gold</span></td></tr><tr id="abraham-rodriguez-martinez"><td data-l="User">ABRAHAM RODRIGUEZ MARTINEZ</td><td data-l="Team"><a href="teams/8/">T09</a></td><td data-l="Country">Mexico</td><td data-l="School">ESCUELA PREPARATORIA DE TONALA DRA. RUTH PADILLA MUNOZ</td><td data-l="Award"><span class="chip gold">Gold</span></td></tr><tr id="lucas-freitas-vieira"><td data-l="User">LUCAS FREITAS VIEIRA</td><td data-l="Team"><a href="teams/8/">T09</a></td><td data-l="Country">Brazil</td><td data-l="School">COLEGIO LUMNI</td><td data-l="Award"><span class="chip gold">Gold</span></td></tr><tr id="odilov-abdugani"><td data-l="User">ODILOV ABDUGANI</td><td data-l="Team"><a href="teams/10/">T14</a></td><td data-l="Country">Uzbekistan</td><td data-l="School">LIDER BOLALAR MAKTABI</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="lin-jian-le-javier"><td data-l="User">LIN JIAN LE JAVIER</td><td data-l="Team"><a href="teams/10/">T14</a></td><td data-l="Country">Singapore</td><td data-l="School">HWA CHONG INSTITUTION</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="bashar-sohail-ali-alsawalqah"><td data-l="User">BASHAR SOHAIL ALI ALSAWALQAH</td><td data-l="Team"><a href="teams/10/">T14</a></td><td data-l="Country">Jordan</td><td data-l="School">KING ABDULLAH II SCHOOL FOR EXCELLENCE - TAFILAH</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="jorge-mateo-garcia-garcia"><td data-l="User">JORGE MATEO GARCIA GARCIA</td><td data-l="Team"><a href="teams/10/">T14</a></td><td data-l="Country">Mexico</td><td data-l="School">CENTRO EDUCATIVO PARA ALUMNOS DE ALTAS CAPACIDADES NO 1</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="felicia-kaware"><td data-l="User">FELICIA KAWARE</td><td data-l="Team"><a href="teams/9/">T06</a></td><td data-l="Country">Singapore</td><td data-l="School">CEDAR GIRLS&#x27; SECONDARY SCHOOL</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="nyoman-satria-wirya-naradhipa"><td data-l="User">NYOMAN SATRIA WIRYA NARADHIPA</td><td data-l="Team"><a href="teams/9/">T06</a></td><td data-l="Country">Indonesia</td><td data-l="School">SEKOLAH BOGOR RAYA</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="chengjun-han"><td data-l="User">CHENGJUN HAN</td><td data-l="Team"><a href="teams/9/">T06</a></td><td data-l="Country">Malaysia</td><td data-l="School">AUSTRALIAN INTERNATIONAL SCHOOL MALAYSIA-SELANGOR</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="hadi-sebastian-santamaria-meza"><td data-l="User">HADI SEBASTIAN SANTAMARIA MEZA</td><td data-l="Team"><a href="teams/9/">T06</a></td><td data-l="Country">Mexico</td><td data-l="School">CENTRO EDUCATIVO PARA ALUMNOS DE ALTAS CAPACIDADES NO 1</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="bagoes-satrio-djajoesman"><td data-l="User">BAGOES SATRIO DJAJOESMAN</td><td data-l="Team"><a href="teams/12/">T02</a></td><td data-l="Country">Indonesia</td><td data-l="School">MENTARI INTERCULTURAL SCHOOL JAKARTA</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="nicholas-wong-wei-hsien"><td data-l="User">NICHOLAS WONG WEI HSIEN</td><td data-l="Team"><a href="teams/12/">T02</a></td><td data-l="Country">Malaysia</td><td data-l="School">SRI KDU INTERNATIONAL SCHOOL, KOTA DAMANSARA-SELANGOR</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="kamal-gadirli"><td data-l="User">KAMAL GADIRLI</td><td data-l="Team"><a href="teams/12/">T02</a></td><td data-l="Country">Azerbaijan</td><td data-l="School">BAKU EUROPEAN LYCEUM</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="gauss-becerra-reynoso"><td data-l="User">GAUSS BECERRA REYNOSO</td><td data-l="Team"><a href="teams/12/">T02</a></td><td data-l="Country">Mexico</td><td data-l="School">CENTRO DE DESARROLLO INTEGRAL ARBOLEDAS</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="juliano-spadoni-melecchi-freitas"><td data-l="User">JULIANO SPADONI MELECCHI FREITAS</td><td data-l="Team"><a href="teams/11/">T11</a></td><td data-l="Country">Brazil</td><td data-l="School">COLEGIO FARROUPILHA DE PORTO ALEGRE</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="viriya-monggallano-tanjaya"><td data-l="User">VIRIYA MONGGALLANO TANJAYA</td><td data-l="Team"><a href="teams/11/">T11</a></td><td data-l="Country">Indonesia</td><td data-l="School">SEKOLAH TERPADU PAHOA</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="romina-phoutharaksa-douangmala"><td data-l="User">ROMINA PHOUTHARAKSA DOUANGMALA</td><td data-l="Team"><a href="teams/11/">T11</a></td><td data-l="Country">Laos</td><td data-l="School">PANYATHIP BRITISH INTERNATIONAL SCHOOL</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="wan-zahin-syafiqhah-binti-abdul-fattah"><td data-l="User">WAN ZAHIN SYAFIQHAH BINTI ABDUL FATTAH</td><td data-l="Team"><a href="teams/11/">T11</a></td><td data-l="Country">Malaysia</td><td data-l="School">KOLEJ POLY-TECH MARA ALOR SETAR-KEDAH</td><td data-l="Award"><span class="chip bronze">Bronze</span></td></tr><tr id="kyanra-altaira-hubie-hartadi"><td data-l="User">KYANRA ALTAIRA HUBIE HARTADI</td><td data-l="Team"><a href="teams/13/">T05</a></td><td data-l="Country">Indonesia</td><td data-l="School">MENTARI INTERCULTURAL SCHOOL JAKARTA</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="prajna-viriya-setio"><td data-l="User">PRAJNA VIRIYA SETIO</td><td data-l="Team"><a href="teams/13/">T05</a></td><td data-l="Country">Indonesia</td><td data-l="School">BINA TUNAS BANGSA SCHOOL</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="itzayana-corazon-de-maria-perezgarza-flores"><td data-l="User">ITZAYANA CORAZON DE MARIA PEREZGARZA FLORES</td><td data-l="Team"><a href="teams/13/">T05</a></td><td data-l="Country">Mexico</td><td data-l="School">CENTRO DE ENSENANZA TECNICA INDUSTRIAL</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="jenna-wong"><td data-l="User">JENNA WONG</td><td data-l="Team"><a href="teams/13/">T05</a></td><td data-l="Country">Singapore</td><td data-l="School">DUNMAN HIGH SCHOOL</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="islam-taysseer-zaidan-masoudi"><td data-l="User">ISLAM TAYSSEER ZAIDAN MASOUDI</td><td data-l="Team"><a href="teams/14/">T08</a></td><td data-l="Country">Jordan</td><td data-l="School">KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="aisyah-almaghina-manarina"><td data-l="User">AISYAH ALMAGHINA MANARINA</td><td data-l="Team"><a href="teams/14/">T08</a></td><td data-l="Country">Indonesia</td><td data-l="School">SMP LABSCHOOL KEBAYORAN</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="ng-shi-han"><td data-l="User">NG SHI HAN</td><td data-l="Team"><a href="teams/14/">T08</a></td><td data-l="Country">Singapore</td><td data-l="School">RAFFLES GIRLS&#x27; SCHOOL (SECONDARY)</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="diego-hernandez-perez"><td data-l="User">DIEGO HERNANDEZ PEREZ</td><td data-l="Team"><a href="teams/14/">T08</a></td><td data-l="Country">Mexico</td><td data-l="School">DEPTO DE ELECTRONICA SISTEMAS E INFORMATICA</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="junhao-huang"><td data-l="User">JUNHAO HUANG</td><td data-l="Team"><a href="teams/15/">T17</a></td><td data-l="Country">China</td><td data-l="School">BASIS INTERNATIONAL SCHOOL SHENZHEN</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="oh-wen-yu"><td data-l="User">OH WEN YU</td><td data-l="Team"><a href="teams/15/">T17</a></td><td data-l="Country">Singapore</td><td data-l="School">YUSOF ISHAK SECONDARY SCHOOL</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="ian-keh"><td data-l="User">IAN KEH</td><td data-l="Team"><a href="teams/15/">T17</a></td><td data-l="Country">Malaysia</td><td data-l="School">SRI KDU INTERNATIONAL SCHOOL-PENANG</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="omar-hernandez-perez"><td data-l="User">OMAR HERNANDEZ PEREZ</td><td data-l="Team"><a href="teams/15/">T17</a></td><td data-l="Country">Mexico</td><td data-l="School">COLEGIO MORELOS DE TEPATITLAN BACHILLERATO</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="sanad-taha-eliyyan-alquaisi"><td data-l="User">SANAD TAHA ELIYYAN ALQUAISI</td><td data-l="Team"><a href="teams/15/">T17</a></td><td data-l="Country">Jordan</td><td data-l="School">KING ABDULLAH II SCHOOL FOR EXCELLENCE AL-MUQABLIN</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="kingsley-hin-yiu-lim"><td data-l="User">KINGSLEY HIN YIU LIM</td><td data-l="Team"><a href="teams/16/">T10</a></td><td data-l="Country">Australia</td><td data-l="School">SYDNEY TECHNICAL HIGH SCHOOL</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="akia-abipraya-pangesdiyanto"><td data-l="User">AKIA ABIPRAYA PANGESDIYANTO</td><td data-l="Team"><a href="teams/16/">T10</a></td><td data-l="Country">Indonesia</td><td data-l="School">SEKOLAH BOGOR RAYA</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="jose-antonio-cervantes-contreras"><td data-l="User">JOSE ANTONIO CERVANTES CONTRERAS</td><td data-l="Team"><a href="teams/16/">T10</a></td><td data-l="Country">Mexico</td><td data-l="School">ITESM CAMPUS GUADALAJARA</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="mohammad-ra-ed-d-yab-alhloul"><td data-l="User">MOHAMMAD RA&#x27;ED D&#x27;YAB ALHLOUL</td><td data-l="Team"><a href="teams/16/">T10</a></td><td data-l="Country">Jordan</td><td data-l="School">KING ABDULLAH II SCHOOL FOR EXCELLENCE - TAFILAH</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="kier-laurenz-alfonso"><td data-l="User">KIER LAURENZ ALFONSO</td><td data-l="Team"><a href="teams/17/">T13</a></td><td data-l="Country">Singapore</td><td data-l="School">INVICTUS INTERNATIONAL SCHOOL - CENTRIUM SQUARE</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="james-johnson-chow"><td data-l="User">JAMES JOHNSON CHOW</td><td data-l="Team"><a href="teams/17/">T13</a></td><td data-l="Country">Indonesia</td><td data-l="School">MAWAR SHARON CHRISTIAN SCHOOL</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="chang-hua-keat"><td data-l="User">CHANG HUA KEAT</td><td data-l="Team"><a href="teams/17/">T13</a></td><td data-l="Country">Malaysia</td><td data-l="School">CHUNG LING HIGH SCHOOL-PULAU PINANG</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="ander-david-curiel-cervantes"><td data-l="User">ANDER DAVID CURIEL CERVANTES</td><td data-l="Team"><a href="teams/17/">T13</a></td><td data-l="Country">Mexico</td><td data-l="School">CENTRO DE DESARROLLO INTEGRAL ARBOLEDAS</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="maria-valentina-sutillo-gaiotto"><td data-l="User">MARIA VALENTINA SUTILLO GAIOTTO</td><td data-l="Team"><a href="teams/18/">T15</a></td><td data-l="Country">Brazil</td><td data-l="School">COLEGIO CLQ</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="yug-gandhi"><td data-l="User">YUG GANDHI</td><td data-l="Team"><a href="teams/18/">T15</a></td><td data-l="Country">India</td><td data-l="School">KC JUNIOR COLLEGE</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="lemuel-lucas-leann"><td data-l="User">LEMUEL LUCAS LEANN</td><td data-l="Team"><a href="teams/18/">T15</a></td><td data-l="Country">Singapore</td><td data-l="School">HOMESCHOOL</td><td data-l="Award"><span class="chip none">—</span></td></tr><tr id="osiris-contreras-garcia"><td data-l="User">OSIRIS CONTRERAS GARCIA</td><td data-l="Team"><a href="teams/18/">T15</a></td><td data-l="Country">Mexico</td><td data-l="School">ESCUELA SECUNDARIA TECNICA 30</td><td data-l="Award"><span class="chip none">—</span></td></tr></tbody></table>
+<p class="empty" id="empty">No participant matches that filter.</p>
 </main>
-<script>(function(){var b=document.querySelector('.menu-btn');if(b){b.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o?'true':'false');});}})();</script>
-<script>(function(){var f=document.getElementById('user-filter');if(!f)return;f.addEventListener('input',function(){var q=f.value.toLowerCase();document.querySelectorAll('#users-table tbody tr').forEach(function(tr){tr.style.display=tr.textContent.toLowerCase().indexOf(q)>=0?'':'none';});});})();</script>
+<footer class="foot"><span>IJCO 2025 · archive snapshot</span><span><a href="index.html">Scoreboard</a> · <a href="teams.html">Teams</a> · <a href="users.html">Users</a> · <a href="challenges.html">Challenges</a></span></footer>
+<script>(function(){
+var root=document.documentElement;
+/* theme */
+var tb=document.getElementById('theme-btn');
+function applyTheme(t){
+  root.setAttribute('data-theme',t);
+  try{localStorage.setItem('ijco-theme',t);}catch(e){}
+  if(tb){tb.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');
+    tb.innerHTML=t==='dark'
+      ?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.6a9.4 9.4 0 1 0 8.4 13.6A7.8 7.8 0 0 1 13 2.6Z"/></svg>'
+      :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-15h1v3h-2V2h1Zm0 17h1v3h-2v-3h1ZM2 11h3v2H2v-2Zm17 0h3v2h-3v-2ZM4.9 3.5l2.1 2.1-1.4 1.4-2.1-2.1 1.4-1.4Zm12.1 12.1 2.1 2.1-1.4 1.4-2.1-2.1 1.4-1.4Zm2.1-12.1 1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1ZM5 15.6l1.4 1.4-2.1 2.1-1.4-1.4L5 15.6Z"/></svg>';}
+  document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-theme-set')===t?'true':'false');});
+}
+if(tb){tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});}
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.getAttribute('data-theme-set'));});});
+applyTheme(root.getAttribute('data-theme')||'dark');
+/* mobile menu */
+var mb=document.querySelector('.menu-btn');
+if(mb){
+  var toggle=function(open){
+    var o=open===undefined?!document.body.classList.contains('menu-open'):open;
+    document.body.classList.toggle('menu-open',o);
+    mb.setAttribute('aria-expanded',o?'true':'false');
+    mb.setAttribute('aria-label',o?'Close menu':'Open menu');
+  };
+  mb.addEventListener('click',function(){toggle();});
+  document.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){toggle(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false);});
+}
+/* popovers */
+var cur=null;
+function closePop(){if(!cur)return;cur.el.hidden=true;cur.btn.setAttribute('aria-expanded','false');cur=null;}
+function openPop(btn,el){
+  closePop();
+  var r=btn.getBoundingClientRect(),w=Math.max(el.offsetWidth,250);
+  el.hidden=false;
+  var bar=document.querySelector('.topbar');
+  var floor=bar?bar.getBoundingClientRect().bottom+6:0;
+  el.style.top=Math.min(window.innerHeight-20-el.offsetHeight,Math.max(r.bottom+8,floor))+'px';
+  var left=Math.min(window.innerWidth-12-w,Math.max(12,r.right-w));
+  el.style.left=left+'px';
+  btn.setAttribute('aria-expanded','true');
+  cur={btn:btn,el:el};
+}
+document.querySelectorAll('[data-pop]').forEach(function(btn){
+  var el=document.getElementById(btn.getAttribute('data-pop'));
+  if(!el)return;
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(cur&&cur.el===el){closePop();}else{openPop(btn,el);}
+  });
+});
+document.addEventListener('click',function(e){if(cur&&!cur.el.contains(e.target))closePop();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+window.addEventListener('scroll',function(){closePop();},{passive:true});
+window.addEventListener('resize',function(){closePop();});
+})();</script>
+<script>(function(){
+var f=document.getElementById('filter'),body=document.querySelector('.list-table tbody'),
+    count=document.getElementById('count'),empty=document.getElementById('empty');
+if(!f)return;
+var rows=[].slice.call(body.querySelectorAll('tr')),total=rows.length;
+function run(){
+  var q=f.value.trim().toLowerCase(),n=0;
+  rows.forEach(function(tr){
+    var hit=!q||tr.textContent.toLowerCase().indexOf(q)>=0;
+    tr.hidden=!hit;if(hit)n++;
+  });
+  if(count)count.textContent=n+(q?' of '+total:'')+(n===1?' result':' results');
+  if(empty)empty.classList.toggle('show',n===0);
+}
+f.addEventListener('input',run);
+f.addEventListener('keydown',function(e){if(e.key==='Escape'){f.value='';run();}});
+run();
+})();</script>
 </body>
 </html>

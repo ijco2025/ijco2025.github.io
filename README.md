@@ -16,23 +16,36 @@ python data/estimate_finals.py   # only when the curves or places 1-7 change
 python build_site.py
 ```
 
-No dependencies beyond the standard library, no network access. The script regenerates every page from `data/`. The graph fills the page edge to edge on a desktop with the standings centred below it; on a phone everything stacks and the legend pages five teams at a time.
+No dependencies beyond the standard library, no network access. The script regenerates every page from `data/`.
+
+## Layout
+
+The scoreboard is one column: the graph fills the page edge to edge on a desktop, the standings sit directly below it. On a phone everything stacks and the legend pages five teams at a time.
+
+Two chart geometries are generated from the same traced curves — a wide one for desktop and a compact one for phones. Both are plain SVG in the HTML; a media query shows the right one. Without the second geometry the axis labels had to be scaled down with the plot and became unreadable on a phone.
+
+## Interaction
+
+- Click a curve, a dot or a legend name to isolate a team; click again or press **Reset** to clear.
+- The legend pager only appears when the legend cannot fit on one row.
+- The header keeps the original CTFd chrome but every control does something: *Team* opens T04, *Profile* opens the participant list at Eldar Hamidov, *Settings* holds the theme switch, the arrow opens the official SIMCC results, the sun/moon toggles the theme, and *Notifications* explains that a frozen snapshot has nothing to notify.
+- Theme and layout are pure CSS variables, so the light theme covers the graph as well (team colours get a darker twin for white backgrounds).
 
 ## Files
 
 Generated pages (these are what gets published):
 
-- `index.html` — scoreboard: score graph, legend pager, all 18 teams
-- `teams/1/` … `teams/18/` — one page per team (place, score, members, awards)
+- `index.html` — scoreboard: score graph, legend, all 18 teams
+- `teams/1/` … `teams/18/` — one page per team (place, score, members, awards, progression curve, previous/next team)
 - `team.html` — redirect to `teams/5/` (the original URL for T04 was `/teams/5`)
-- `teams.html`, `users.html`, `challenges.html` — the other public nav pages
+- `teams.html`, `users.html`, `challenges.html`, `404.html` — the other pages
 
 Working files (kept local, not published):
 
 - `build_site.py` — the generator
 - `data/ijco_r2.xlsx` — official SIMCC results list (member names, teams, countries, individual awards)
 - `data/tracks.json` — per-team curve points traced from the screenshot, fragment by fragment
-- `data/merge_tracks.py` — turns those fragments into one curve per team (run it before `build_site.py` whenever `tracks.json` changes); it groups the points into narrow x-bins, splits each bin into candidate branches and follows one branch with momentum, so an occluded stretch becomes a straight bridge instead of a doubled or spiked line
+- `data/merge_tracks.py` — turns those fragments into one curve per team; it groups the points into narrow x-bins, splits each bin into candidate branches and follows one branch with momentum, so an occluded stretch becomes a straight bridge instead of a doubled or spiked line
 - `data/chart_tracks.json` — the merged curves that `build_site.py` draws
 - `data/estimate_finals.py` — extrapolates places 8–18 from those curves and writes `data/estimates.json`
 - `data/estimates.json` — the extrapolated places and scores
@@ -44,39 +57,22 @@ Working files (kept local, not published):
 | Field | Source |
 |---|---|
 | Places 1–7 and their scores | the published scoreboard screenshot |
-| Places 8–18 | not visible in the screenshot → extrapolated from each team’s curve along the leaders’ progress profile |
-| Score graph solid curves | traced from the screenshot pixels; every curve is anchored to one shared start at 0 points and the opening is rebuilt as a tight steep dotted run that kinks into the trace (`head_points` in `build_site.py`) |
+| Places 8–18 | not visible in the screenshot → extrapolated from each team's curve along the leaders' progress profile |
+| Score graph solid curves | traced from the screenshot pixels; every curve is anchored to one shared start at 0 points and the opening is rebuilt as a short steep dotted run that kinks into the trace (`track_points` in `build_site.py`) |
 | T04 member scores | the published screenshot of `/teams/5` |
 | Other member scores | never captured → each team total split across its roster by individual award, so the Members column sums exactly to the score in the graph |
 | Members, countries, individual awards | official results spreadsheet |
 
 ## Publish on GitHub Pages
 
-The site is already live; to push a new build:
-
 ```sh
-git clone https://github.com/ijco2025/ijco2025.github.io.git deploy
 python build_site.py
-cp index.html team.html teams.html users.html challenges.html README.md deploy/
+cp index.html team.html teams.html users.html challenges.html 404.html README.md deploy/
 cp -r teams deploy/
 cd deploy && git add -A && git commit -m "Update scoreboard" && git push
 ```
 
 Repository → **Settings** → **Pages** → *Build and deployment*: source **Deploy from a branch**, branch `main`, folder `/ (root)`.
-
-## Custom domain (optional)
-
-`ctfd.io` belongs to CTFd LLC and `.ctf` is not a delegated TLD, so neither `ijco2025.ctfd.io` nor `ijco2025.ctf` can be used here. Register a domain you control instead, for example `ijco2025.dev` or `ijco2025.site`.
-
-1. Buy the domain at any registrar.
-2. Add a file named `CNAME` to the repo root containing only the domain, e.g. `ijco2025.dev`.
-3. In the registrar DNS settings add:
-   - `A` `@` → `185.199.108.153`
-   - `A` `@` → `185.199.109.153`
-   - `A` `@` → `185.199.110.153`
-   - `A` `@` → `185.199.111.153`
-   - `CNAME` `www` → `ijco2025.github.io`
-4. In GitHub Pages settings enter the same domain and enable **Enforce HTTPS**.
 
 ## Sources
 

@@ -41,7 +41,6 @@ main.wrap{max-width:1020px;margin:0 auto;padding:18px 20px 34px}
 #chart .line{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 #chart .pt{stroke:#12151a;stroke-width:1.4}
 #chart .hit{fill:none;stroke:transparent;stroke-width:15;pointer-events:stroke;cursor:pointer}
-#chart .tail{fill:none;stroke-width:4;stroke-dasharray:9 13;stroke-linecap:round;opacity:.75}
 #chart .track{transition:opacity .18s ease,filter .18s ease}
 #chart.has-sel .track:not(.sel){opacity:.12;filter:grayscale(1) blur(1.2px)}
 #chart.has-sel .track.sel{filter:drop-shadow(0 0 4px rgba(255,255,255,.35))}
@@ -64,15 +63,15 @@ main.wrap{max-width:1020px;margin:0 auto;padding:18px 20px 34px}
 .legend .pager button{border:0;background:none;color:#8c98a2;font-size:15px;cursor:pointer;padding:4px 5px;line-height:1}
 .legend .pager button:disabled{opacity:.28;cursor:default}
 .legend .item.hide{display:none}
-table.scoreboard{width:100%;border-collapse:separate;border-spacing:0 3px;margin:24px 0 0}
-.scoreboard th{text-align:left;padding:8px 26px 12px;font-size:15px;font-weight:600;color:#f0f2f5}
-.scoreboard td{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 26px;font-size:19px;color:var(--text)}
-.scoreboard td:first-child{border-left:1px solid var(--line);border-radius:7px 0 0 7px}
-.scoreboard td:last-child{border-right:1px solid var(--line);border-radius:0 7px 7px 0}
-.scoreboard tr:nth-child(even) td{background:var(--panel2)}
-.scoreboard th:nth-child(1),.scoreboard td:nth-child(1){width:19%}
-.scoreboard th:nth-child(2),.scoreboard td:nth-child(2){width:46%}
-.scoreboard th:nth-child(3),.scoreboard td:nth-child(3){width:35%}
+table.scoreboard{width:100%;border-collapse:collapse;margin:26px 0 0}
+.scoreboard th{text-align:left;padding:0 26px 18px;font-size:21px;font-weight:700;color:#f0f2f5}
+.scoreboard td{padding:26px;font-size:23px;color:#f0f2f5;border-bottom:1px solid var(--line)}
+.scoreboard tbody tr:first-child td{border-top:1px solid var(--line)}
+.scoreboard tbody tr:nth-child(odd) td{background:var(--panel)}
+.scoreboard td:first-child{font-weight:700}
+.scoreboard th:nth-child(1),.scoreboard td:nth-child(1){width:26%}
+.scoreboard th:nth-child(2),.scoreboard td:nth-child(2){width:45%}
+.scoreboard th:nth-child(3),.scoreboard td:nth-child(3){width:29%}
 .scoreboard td a{color:var(--link);text-decoration:none}
 .scoreboard td a:hover{text-decoration:underline}
 .pagehead{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin:34px 0 14px}
@@ -115,13 +114,6 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
 @media (min-width:1100px){
   main.wrap{max-width:1560px;padding:22px 30px 44px}
   .chart-card{padding:14px 18px 6px}
-  .scoreboard thead th{position:sticky;top:0;background:var(--bg);z-index:2;padding-bottom:10px}
-  table.scoreboard{max-width:880px;margin:26px auto 0}
-  .scoreboard td{padding:11px 20px;font-size:16px}
-  .scoreboard th{padding:6px 20px 10px;font-size:13px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}
-  .scoreboard th:nth-child(1),.scoreboard td:nth-child(1){width:22%}
-  .scoreboard th:nth-child(2),.scoreboard td:nth-child(2){width:42%}
-  .scoreboard th:nth-child(3),.scoreboard td:nth-child(3){width:36%}
   .legend{overflow:visible}
   .legend .items{flex:1 1 100%;flex-wrap:wrap;gap:8px 22px}
   .legend .item.hide{display:flex}
@@ -158,8 +150,8 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
   .legend .lolli::before{top:7px}
   .legend .pager{gap:2px;font-size:10.5px}
   .legend .pager button{font-size:13px;padding:3px}
-  .scoreboard th{padding:6px 16px 10px;font-size:13px}
-  .scoreboard td{padding:16px 16px;font-size:18px}
+  .scoreboard th{padding:0 16px 12px;font-size:19px}
+  .scoreboard td{padding:22px 16px;font-size:21px}
   .team-hero{margin:36px 0 58px}
   .team-hero h1{font-size:44px;margin-bottom:18px}
   .team-hero .place,.team-hero .points{font-size:25px}

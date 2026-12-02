@@ -2,7 +2,7 @@
 
 Reconstruction of the `ijco2025.ctfd.io` scoreboard and team pages, rebuilt from screenshots published on Instagram on 30 July 2026 after the original CTFd instance went offline.
 
-Team **T04** finished **5th** with **1010 points**. The official SIMCC results list the same team number for Eldar Hamidov (Azerbaijan). Places 1–7 come from the screenshot itself; places 8–18 are extrapolated from the traced curves and shown as plain scores, with the extrapolation drawn as the dashed tails in the graph.
+Team **T04** finished **5th** with **1010 points**. The official SIMCC results list the same team number for Eldar Hamidov (Azerbaijan). Places 1–7 come from the screenshot itself; places 8–18 are extrapolated from the traced curves and shown as plain scores.
 
 Live site: **https://ijco2025.github.io/**
 
@@ -35,7 +35,7 @@ Working files (kept local, not published):
 - `data/merge_tracks.py` — turns those fragments into one curve per team (run it before `build_site.py` whenever `tracks.json` changes); it groups the points into narrow x-bins, splits each bin into candidate branches and follows one branch with momentum, so an occluded stretch becomes a straight bridge instead of a doubled or spiked line
 - `data/chart_tracks.json` — the merged curves that `build_site.py` draws
 - `data/estimate_finals.py` — extrapolates places 8–18 from those curves and writes `data/estimates.json`
-- `data/estimates.json` — the extrapolated places, scores and dashed tails
+- `data/estimates.json` — the extrapolated places and scores
 - `reference/` — the published screenshots used as the source
 - `shots/` — verification renders
 
@@ -44,7 +44,7 @@ Working files (kept local, not published):
 | Field | Source |
 |---|---|
 | Places 1–7 and their scores | the published scoreboard screenshot |
-| Places 8–18 | not visible in the screenshot → extrapolated from each team’s curve along the leaders’ progress profile, drawn as dashed tails in the graph |
+| Places 8–18 | not visible in the screenshot → extrapolated from each team’s curve along the leaders’ progress profile |
 | Score graph solid curves | traced from the screenshot pixels; every curve is anchored to one shared start at 0 points and the opening is rebuilt as the accelerating dotted bundle (`head_points` in `build_site.py`) |
 | T04 member scores | the published screenshot of `/teams/5` |
 | Other member scores | never captured → each team total split across its roster by individual award, so the Members column sums exactly to the score in the graph |

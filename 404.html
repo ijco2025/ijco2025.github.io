@@ -15,7 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('ijco-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>try{var t=localStorage.getItem('ijco-theme');if(t)document.documentElement.setAttribute('data-theme',t);
+var d=localStorage.getItem('ijco-dense');if(d==='1')document.documentElement.setAttribute('data-dense','1');}catch(e){}</script>
 <style>
 :root{
   --maxw:1560px; --pad:30px;
@@ -39,7 +40,7 @@ html[data-theme="light"]{
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:15px/1.55 Lato,"Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-main,.topbar,.foot{width:100%}
+main,.topbar{width:100%}
 main{flex:1 0 auto}
 a{color:var(--link)}
 img,svg{max-width:100%}
@@ -83,6 +84,15 @@ body.menu-open .menu-btn i:nth-child(3){transform:translateY(-6px) rotate(-45deg
 .seg{display:flex;gap:6px;margin:2px 0 10px}
 .seg button{flex:1;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:8px 6px;border-radius:8px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--panel);color:var(--text);border-color:var(--dim)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.switch{width:40px;height:22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);padding:0;cursor:pointer;position:relative;flex:none;transition:background .15s,border-color .15s}
+.switch i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--dim);transition:transform .16s,background .16s}
+.switch[aria-checked="true"]{background:var(--link);border-color:var(--link)}
+.switch[aria-checked="true"] i{transform:translateX(18px);background:#fff}
+html[data-dense="1"] .scoreboard td{padding:11px 26px;font-size:19px}
+html[data-dense="1"] .scoreboard th{font-size:18px;padding-bottom:12px}
+html[data-dense="1"] .members td{padding:10px 22px;font-size:16px}
+html[data-dense="1"] .members th{padding-bottom:10px}
 
 /* ---------- chart ---------- */
 main.wrap{padding:22px var(--pad) 44px}
@@ -224,9 +234,6 @@ svg.spark{display:block;width:100%;height:auto}
 .spark .saxis{fill:var(--axis-dim);font-size:11px}
 html[data-theme="light"] .spark .sline{stroke:var(--cl)}
 html[data-theme="light"] .spark .spt{fill:var(--cl)}
-.foot{max-width:var(--maxw);margin:0 auto;padding:26px var(--pad) 46px;color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line)}
-.foot a{color:var(--muted);text-decoration:none}
-.foot a:hover{color:var(--text)}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:4px}
 
 @media (min-width:1100px){
@@ -288,7 +295,6 @@ html[data-theme="light"] .spark .spt{fill:var(--cl)}
   .list-table tr:nth-child(even) td{background:transparent!important}
   .list-table tbody tr+tr{margin-top:8px}
   .teamnav{font-size:13.5px}
-  .foot{flex-direction:column;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -328,7 +334,7 @@ html[data-theme="light"] .spark .spt{fill:var(--cl)}
 <button type="button" data-theme-set="dark" aria-pressed="true">Dark</button>
 <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
 </div>
-<p><a href="/index.html">Reset the scoreboard view</a></p>
+<div class="switch-row"><span>Dense standings</span><button type="button" class="switch" id="dense-toggle" role="switch" aria-checked="false"><i></i></button></div>
 </div>
 <div class="pop" id="pop-lang" hidden>
 <h4>Language</h4>
@@ -339,7 +345,6 @@ html[data-theme="light"] .spark .spt{fill:var(--cl)}
 <div class="team-hero"><h1>404</h1><div class="place">This page was never part of the archive</div></div>
 <p class="note" style="text-align:center"><a href="/">Back to the scoreboard</a></p>
 </main>
-<footer class="foot"><span>IJCO 2025 · archive snapshot</span><span><a href="/index.html">Scoreboard</a> · <a href="/teams.html">Teams</a> · <a href="/users.html">Users</a> · <a href="/challenges.html">Challenges</a></span></footer>
 <script>(function(){
 var root=document.documentElement;
 /* theme */
@@ -356,6 +361,15 @@ function applyTheme(t){
 if(tb){tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});}
 document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.getAttribute('data-theme-set'));});});
 applyTheme(root.getAttribute('data-theme')||'dark');
+/* dense standings */
+var dt=document.getElementById('dense-toggle');
+function applyDense(on){
+  root.setAttribute('data-dense',on?'1':'0');
+  try{localStorage.setItem('ijco-dense',on?'1':'0');}catch(e){}
+  if(dt)dt.setAttribute('aria-checked',on?'true':'false');
+}
+if(dt){dt.addEventListener('click',function(){applyDense(root.getAttribute('data-dense')!=='1');});}
+applyDense(root.getAttribute('data-dense')==='1');
 /* mobile menu */
 var mb=document.querySelector('.menu-btn');
 if(mb){
@@ -374,12 +388,13 @@ var cur=null;
 function closePop(){if(!cur)return;cur.el.hidden=true;cur.btn.setAttribute('aria-expanded','false');cur=null;}
 function openPop(btn,el){
   closePop();
-  var r=btn.getBoundingClientRect(),w=Math.max(el.offsetWidth,250);
+  var r=btn.getBoundingClientRect();
   el.hidden=false;
+  var w=el.offsetWidth;
   var bar=document.querySelector('.topbar');
   var floor=bar?bar.getBoundingClientRect().bottom+6:0;
   el.style.top=Math.min(window.innerHeight-20-el.offsetHeight,Math.max(r.bottom+8,floor))+'px';
-  var left=Math.min(window.innerWidth-12-w,Math.max(12,r.right-w));
+  var left=Math.min(window.innerWidth-12-w,Math.max(12,r.left+r.width/2-w/2));
   el.style.left=left+'px';
   btn.setAttribute('aria-expanded','true');
   cur={btn:btn,el:el};

@@ -28,7 +28,7 @@ Two chart geometries are generated from the same traced curves — a wide one fo
 
 - Click a curve, a dot or a legend name to isolate a team; click again or press **Reset** to clear.
 - The legend pager only appears when the legend cannot fit on one row.
-- The header keeps the original CTFd chrome but every control does something: *Team* opens T04, *Profile* opens the participant list at Eldar Hamidov, *Settings* holds the theme switch, the arrow opens the official SIMCC results, the sun/moon toggles the theme, and *Notifications* explains that a frozen snapshot has nothing to notify.
+- The header keeps the original CTFd chrome but every control does something: *Team* opens T04, *Profile* opens the participant list at Eldar Hamidov, *Settings* holds the theme switch and a dense-standings toggle, the arrow opens the official SIMCC results, the sun/moon toggles the theme, and *Notifications* explains that a frozen snapshot has nothing to notify.
 - Theme and layout are pure CSS variables, so the light theme covers the graph as well (team colours get a darker twin for white backgrounds).
 
 ## Files

@@ -108,7 +108,33 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
 .foot{text-align:center;color:#6f7680;font-size:12px;padding:6px 20px 38px}
 .foot a{color:#8e959e;text-decoration:none}
 .foot a:hover{text-decoration:underline}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.facts div{background:#1f2329;border:1px solid var(--line);border-radius:9px;padding:12px 16px;flex:1 1 180px}
+.facts b{display:block;font-size:19px;font-weight:400;color:var(--text);margin-top:2px}
+.facts span{font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.school{color:#c3c9d1}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media (min-width:1100px){
+  main.wrap{max-width:1340px;padding:22px 28px 40px}
+  .board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr);gap:28px;align-items:start}
+  .board .chart-card{position:sticky;top:16px}
+  .board table.scoreboard{margin-top:0}
+  .scoreboard thead th{position:sticky;top:0;background:var(--bg);z-index:2;padding-bottom:10px}
+  .scoreboard td{padding:11px 20px;font-size:16px}
+  .scoreboard th{padding:6px 20px 10px;font-size:13px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}
+  .scoreboard th:nth-child(1),.scoreboard td:nth-child(1){width:22%}
+  .scoreboard th:nth-child(2),.scoreboard td:nth-child(2){width:42%}
+  .scoreboard th:nth-child(3),.scoreboard td:nth-child(3){width:36%}
+  .legend{overflow:visible}
+  .legend .items{flex:1 1 100%;flex-wrap:wrap;gap:8px 22px}
+  .legend .item.hide{display:flex}
+  .legend .pager{display:none}
+  .team-hero{margin:44px 0 64px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:0 0 30px}
+  .facts div{background:#1f2329;border:1px solid var(--line);border-radius:9px;padding:14px 16px}
+  .facts b{display:block;font-size:22px;font-weight:400;color:var(--text)}
+  .facts span{font-size:12px;color:var(--muted);letter-spacing:.3px;text-transform:uppercase}
+}
 @media (max-width:820px){
   .topbar .wrap{height:auto;padding:14px 18px;flex-wrap:wrap;gap:0}
   .links,.right{display:none}
@@ -134,6 +160,7 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
   .team-hero .muted{font-size:19px}
   .members td{font-size:14px;padding:13px 12px}
   .members th{padding:6px 12px}
+  .members th:nth-child(3),.members td:nth-child(3){display:none}
   h2{font-size:23px}
   .pagehead h1{font-size:25px}
 }
@@ -153,8 +180,8 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
 </div></header>
 <main class="wrap">
 <div class="pagehead"><h1>Teams</h1><span class="note">18 teams listed</span></div>
-<p class="note">Ranks and scores for places 1–7 are from the published scoreboard screenshot. Lower places were not visible in it, so their rank and score are shown as “—”. Member lists are from the official IJCO 2025 results spreadsheet.</p>
-<table class="list-table"><thead><tr><th>Team</th><th>Place</th><th>Score</th><th>Members</th></tr></thead><tbody><tr><td><a href="teams/1/">T18</a></td><td>1</td><td>1120</td><td>3</td></tr><tr><td><a href="teams/2/">T16</a></td><td>2</td><td>1110</td><td>5</td></tr><tr><td><a href="teams/3/">T01</a></td><td>3</td><td>1060</td><td>4</td></tr><tr><td><a href="teams/4/">T03</a></td><td>4</td><td>1040</td><td>4</td></tr><tr><td><a href="teams/5/">T04</a></td><td>5</td><td>1010</td><td>4</td></tr><tr><td><a href="teams/6/">T12</a></td><td>6</td><td>990</td><td>4</td></tr><tr><td><a href="teams/7/">T07</a></td><td>7</td><td>980</td><td>4</td></tr><tr><td><a href="teams/12/">T02</a></td><td>—</td><td>—</td><td>4</td></tr><tr><td><a href="teams/13/">T05</a></td><td>—</td><td>—</td><td>4</td></tr><tr><td><a href="teams/9/">T06</a></td><td>—</td><td>—</td><td>4</td></tr><tr><td><a href="teams/14/">T08</a></td><td>—</td><td>—</td><td>4</td></tr><tr><td><a href="teams/8/">T09</a></td><td>—</td><td>—</td><td>4</td></tr><tr><td><a href="teams/16/">T10</a></td><td>—</td><td>—</td><td>4</td></tr><tr><td><a href="teams/11/">T11</a></td><td>—</td><td>—</td><td>4</td></tr><tr><td><a href="teams/17/">T13</a></td><td>—</td><td>—</td><td>4</td></tr><tr><td><a href="teams/10/">T14</a></td><td>—</td><td>—</td><td>4</td></tr><tr><td><a href="teams/18/">T15</a></td><td>—</td><td>—</td><td>4</td></tr><tr><td><a href="teams/15/">T17</a></td><td>—</td><td>—</td><td>5</td></tr></tbody></table>
+<p class="note">Ranks and scores for places 1–7 are from the published scoreboard screenshot. Lower places were not visible in it, so their rank and score are shown as “—”. Members, countries and individual awards are from the official IJCO 2025 results spreadsheet.</p>
+<table class="list-table"><thead><tr><th>Team</th><th>Place</th><th>Score</th><th>Members</th><th>Countries</th><th>Individual awards</th></tr></thead><tbody><tr><td><a href="teams/1/">T18</a></td><td>1</td><td>1120</td><td>3</td><td>Indonesia</td><td>3 Gold</td></tr><tr><td><a href="teams/2/">T16</a></td><td>2</td><td>1110</td><td>5</td><td>Indonesia, Jordan, Mexico, Myanmar, Singapore</td><td>5 Silver</td></tr><tr><td><a href="teams/3/">T01</a></td><td>3</td><td>1060</td><td>4</td><td>Jordan, Malaysia, Myanmar, Singapore</td><td>4 Silver</td></tr><tr><td><a href="teams/4/">T03</a></td><td>4</td><td>1040</td><td>4</td><td>Indonesia, Malaysia, Singapore, Uzbekistan</td><td>4 Silver</td></tr><tr><td><a href="teams/5/">T04</a></td><td>5</td><td>1010</td><td>4</td><td>Azerbaijan, Indonesia, Jordan, Mexico</td><td>—</td></tr><tr><td><a href="teams/6/">T12</a></td><td>6</td><td>990</td><td>4</td><td>Indonesia, Jordan, Mexico, Singapore</td><td>4 Bronze</td></tr><tr><td><a href="teams/7/">T07</a></td><td>7</td><td>980</td><td>4</td><td>Jordan, Mexico, Russia, Singapore</td><td>4 Bronze</td></tr><tr><td><a href="teams/12/">T02</a></td><td>—</td><td>—</td><td>4</td><td>Azerbaijan, Indonesia, Malaysia, Mexico</td><td>—</td></tr><tr><td><a href="teams/13/">T05</a></td><td>—</td><td>—</td><td>4</td><td>Indonesia, Mexico, Singapore</td><td>—</td></tr><tr><td><a href="teams/9/">T06</a></td><td>—</td><td>—</td><td>4</td><td>Indonesia, Malaysia, Mexico, Singapore</td><td>4 Bronze</td></tr><tr><td><a href="teams/14/">T08</a></td><td>—</td><td>—</td><td>4</td><td>Indonesia, Jordan, Mexico, Singapore</td><td>—</td></tr><tr><td><a href="teams/8/">T09</a></td><td>—</td><td>—</td><td>4</td><td>Brazil, Indonesia, Jordan, Mexico</td><td>4 Gold</td></tr><tr><td><a href="teams/16/">T10</a></td><td>—</td><td>—</td><td>4</td><td>Australia, Indonesia, Jordan, Mexico</td><td>—</td></tr><tr><td><a href="teams/11/">T11</a></td><td>—</td><td>—</td><td>4</td><td>Brazil, Indonesia, Laos, Malaysia</td><td>4 Bronze</td></tr><tr><td><a href="teams/17/">T13</a></td><td>—</td><td>—</td><td>4</td><td>Indonesia, Malaysia, Mexico, Singapore</td><td>—</td></tr><tr><td><a href="teams/10/">T14</a></td><td>—</td><td>—</td><td>4</td><td>Jordan, Mexico, Singapore, Uzbekistan</td><td>4 Bronze</td></tr><tr><td><a href="teams/18/">T15</a></td><td>—</td><td>—</td><td>4</td><td>Brazil, India, Mexico, Singapore</td><td>—</td></tr><tr><td><a href="teams/15/">T17</a></td><td>—</td><td>—</td><td>5</td><td>China, Jordan, Malaysia, Mexico, Singapore</td><td>—</td></tr></tbody></table>
 </main>
 <footer class="foot"><a href="about.html">About &amp; sources</a></footer>
 <script>(function(){var b=document.querySelector('.menu-btn');if(b){b.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o?'true':'false');});}})();</script>

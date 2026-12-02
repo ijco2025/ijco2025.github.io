@@ -108,7 +108,33 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
 .foot{text-align:center;color:#6f7680;font-size:12px;padding:6px 20px 38px}
 .foot a{color:#8e959e;text-decoration:none}
 .foot a:hover{text-decoration:underline}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.facts div{background:#1f2329;border:1px solid var(--line);border-radius:9px;padding:12px 16px;flex:1 1 180px}
+.facts b{display:block;font-size:19px;font-weight:400;color:var(--text);margin-top:2px}
+.facts span{font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.school{color:#c3c9d1}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media (min-width:1100px){
+  main.wrap{max-width:1340px;padding:22px 28px 40px}
+  .board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr);gap:28px;align-items:start}
+  .board .chart-card{position:sticky;top:16px}
+  .board table.scoreboard{margin-top:0}
+  .scoreboard thead th{position:sticky;top:0;background:var(--bg);z-index:2;padding-bottom:10px}
+  .scoreboard td{padding:11px 20px;font-size:16px}
+  .scoreboard th{padding:6px 20px 10px;font-size:13px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}
+  .scoreboard th:nth-child(1),.scoreboard td:nth-child(1){width:22%}
+  .scoreboard th:nth-child(2),.scoreboard td:nth-child(2){width:42%}
+  .scoreboard th:nth-child(3),.scoreboard td:nth-child(3){width:36%}
+  .legend{overflow:visible}
+  .legend .items{flex:1 1 100%;flex-wrap:wrap;gap:8px 22px}
+  .legend .item.hide{display:flex}
+  .legend .pager{display:none}
+  .team-hero{margin:44px 0 64px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:0 0 30px}
+  .facts div{background:#1f2329;border:1px solid var(--line);border-radius:9px;padding:14px 16px}
+  .facts b{display:block;font-size:22px;font-weight:400;color:var(--text)}
+  .facts span{font-size:12px;color:var(--muted);letter-spacing:.3px;text-transform:uppercase}
+}
 @media (max-width:820px){
   .topbar .wrap{height:auto;padding:14px 18px;flex-wrap:wrap;gap:0}
   .links,.right{display:none}
@@ -134,6 +160,7 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
   .team-hero .muted{font-size:19px}
   .members td{font-size:14px;padding:13px 12px}
   .members th{padding:6px 12px}
+  .members th:nth-child(3),.members td:nth-child(3){display:none}
   h2{font-size:23px}
   .pagehead h1{font-size:25px}
 }
@@ -151,7 +178,7 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
 <div class="right"><span>Notifications</span><span>Team</span><span>Profile</span><span>Settings</span><span>A+</span><span>◐</span></div>
 <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></header>
-<main class="wrap"><div class="team-hero"><h1>T10</h1><div class="muted">Rank not captured</div><div class="muted">Score not captured</div><div class="team-note">This team is in the official IJCO 2025 participant list; its place and score were not visible in the published scoreboard screenshot.</div></div><h2>Members</h2><table class="members"><thead><tr><th>User Name</th><th>Score</th></tr></thead><tbody><tr><td><a href="../../users.html#kingsley-hin-yiu-lim">KINGSLEY HIN YIU LIM</a></td><td>—</td></tr><tr><td><a href="../../users.html#akia-abipraya-pangesdiyanto">AKIA ABIPRAYA PANGESDIYANTO</a></td><td>—</td></tr><tr><td><a href="../../users.html#jose-antonio-cervantes-contreras">JOSE ANTONIO CERVANTES CONTRERAS</a></td><td>—</td></tr><tr><td><a href="../../users.html#mohammad-ra-ed-d-yab-alhloul">MOHAMMAD RA&#x27;ED D&#x27;YAB ALHLOUL</a></td><td>—</td></tr></tbody></table><h2>Awards</h2><p class="note">No award entries for this team in the official IJCO 2025 results list.</p></main>
+<main class="wrap"><div class="team-hero"><h1>T10</h1><div class="muted">Rank not captured</div><div class="muted">Score not captured</div><div class="team-note">This team is in the official IJCO 2025 participant list; its place and score were not visible in the published scoreboard screenshot.</div></div><div class="facts"><div><span>Members</span><b>4</b></div><div><span>Countries</span><b>Australia, Indonesia, Jordan, Mexico</b></div><div><span>Individual awards</span><b>None listed</b></div></div><h2>Members</h2><table class="members"><thead><tr><th>User Name</th><th>Country</th><th>School</th><th>Score</th></tr></thead><tbody><tr><td><a href="../../users.html#kingsley-hin-yiu-lim">KINGSLEY HIN YIU LIM</a></td><td>Australia</td><td class="school">SYDNEY TECHNICAL HIGH SCHOOL</td><td>—</td></tr><tr><td><a href="../../users.html#akia-abipraya-pangesdiyanto">AKIA ABIPRAYA PANGESDIYANTO</a></td><td>Indonesia</td><td class="school">SEKOLAH BOGOR RAYA</td><td>—</td></tr><tr><td><a href="../../users.html#jose-antonio-cervantes-contreras">JOSE ANTONIO CERVANTES CONTRERAS</a></td><td>Mexico</td><td class="school">ITESM CAMPUS GUADALAJARA</td><td>—</td></tr><tr><td><a href="../../users.html#mohammad-ra-ed-d-yab-alhloul">MOHAMMAD RA&#x27;ED D&#x27;YAB ALHLOUL</a></td><td>Jordan</td><td class="school">KING ABDULLAH II SCHOOL FOR EXCELLENCE - TAFILAH</td><td>—</td></tr></tbody></table><h2>Awards</h2><p class="note">No award entries for this team in the official IJCO 2025 results list.</p></main>
 <footer class="foot"><a href="../../about.html">About &amp; sources</a></footer>
 <script>(function(){var b=document.querySelector('.menu-btn');if(b){b.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o?'true':'false');});}})();</script>
 

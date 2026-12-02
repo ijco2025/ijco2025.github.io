@@ -11,10 +11,11 @@ This is a reconstruction, not the original site. It is not affiliated with SIMCC
 ## Build
 
 ```sh
+python data/merge_tracks.py   # only when data/tracks.json changes
 python build_site.py
 ```
 
-No dependencies beyond the standard library, no network access. The script regenerates every page from `data/`.
+No dependencies beyond the standard library, no network access. The script regenerates every page from `data/`. The scoreboard is two columns on a desktop (graph beside the standings) and one column on a phone, where the legend pages five teams at a time.
 
 ## Files
 
@@ -30,7 +31,9 @@ Working files (kept local, not published):
 
 - `build_site.py` — the generator
 - `data/ijco_r2.xlsx` — official SIMCC results list (member names, teams, countries, individual awards)
-- `data/tracks.json`, `data/chart_tracks.json` — per-team curve points traced from the screenshot
+- `data/tracks.json` — per-team curve points traced from the screenshot, fragment by fragment
+- `data/merge_tracks.py` — turns those fragments into one curve per team (run it before `build_site.py` whenever `tracks.json` changes); it groups the points into narrow x-bins, splits each bin into candidate branches and follows one branch with momentum, so an occluded stretch becomes a straight bridge instead of a doubled or spiked line
+- `data/chart_tracks.json` — the merged curves that `build_site.py` draws
 - `reference/` — the published screenshots used as the source
 - `shots/` — verification renders
 

@@ -41,6 +41,7 @@ main.wrap{max-width:1020px;margin:0 auto;padding:18px 20px 34px}
 #chart .line{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 #chart .pt{stroke:#12151a;stroke-width:1.4}
 #chart .hit{fill:none;stroke:transparent;stroke-width:15;pointer-events:stroke;cursor:pointer}
+#chart .tail{fill:none;stroke-width:4;stroke-dasharray:9 13;stroke-linecap:round;opacity:.75}
 #chart .track{transition:opacity .18s ease,filter .18s ease}
 #chart.has-sel .track:not(.sel){opacity:.12;filter:grayscale(1) blur(1.2px)}
 #chart.has-sel .track.sel{filter:drop-shadow(0 0 4px rgba(255,255,255,.35))}
@@ -64,6 +65,8 @@ main.wrap{max-width:1020px;margin:0 auto;padding:18px 20px 34px}
 .legend .pager button:disabled{opacity:.28;cursor:default}
 .legend .item.hide{display:none}
 table.scoreboard{width:100%;border-collapse:separate;border-spacing:0 3px;margin:24px 0 0}
+.scoreboard td.est,.list-table td.est{color:#cfd4da}
+.table-note{margin:18px auto 0;max-width:1000px;line-height:1.6}
 .scoreboard th{text-align:left;padding:8px 26px 12px;font-size:15px;font-weight:600;color:#f0f2f5}
 .scoreboard td{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 26px;font-size:19px;color:var(--text)}
 .scoreboard td:first-child{border-left:1px solid var(--line);border-radius:7px 0 0 7px}
@@ -192,8 +195,8 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
 <div class="card">
 <p><strong>This is an unofficial reconstruction</strong> of the IJCO 2025 CTFd scoreboard and team pages, rebuilt from screenshots published on Instagram after the original site went offline. It is not affiliated with SIMCC, NUS, NCL or CTFd.</p>
 <p>The scoreboard graph was traced from the published screenshot. The ranks and scores in the table (T18 1120, T16 1110, T01 1060, T03 1040, T04 1010, T12 990, T07 980) are exactly as shown in that screenshot. Team member lists come from the official IJCO 2025 results spreadsheet.</p>
-<p>Places and scores below 7th were not visible in the screenshot, so those rows and team pages show “—” rather than an invented number. The T04 member scores are exactly as they appear in the published screenshot of that page; member scores for the other teams were never captured. Individual awards come from the official results list.</p>
-<p>Each curve in the graph is one line traced from the screenshot. Where another line covered part of a team’s curve, the gap is bridged in a straight segment instead of being guessed. Only one team address was captured on the original site — T04 at <code>/teams/5</code>; the other pages are numbered by place, so those addresses are a convenience rather than a record of the old paths.</p>
+<p>Places and scores below 7th were never visible in the screenshot. They are extrapolated: each team’s curve is continued from the last point it can still be seen at, along the progress profile of the seven teams whose final scores are known — the median of <em>score ÷ final score</em> over the clock. The number in the table and the dashed tail in the graph are the same calculation, so the estimate is at least consistent with the picture. T10, T13 and T15 have no curve in the graph at all; they are placed below the lowest estimate. <strong>These are estimates, not results</strong>, and only places 1–7 should be quoted as the published scoreboard. The T04 member scores are exactly as they appear in the published screenshot of that page; member scores for the other teams were never captured. Individual awards come from the official results list.</p>
+<p>Each solid curve in the graph is one line traced from the screenshot. Where another line covered part of a team’s curve, the gap is bridged in a straight segment instead of being guessed. Only one team address was captured on the original site — T04 at <code>/teams/5</code>; the other pages are numbered by place, so those addresses are a convenience rather than a record of the old paths.</p>
 </div>
 <div class="card">
 <p><strong>Sources</strong></p>

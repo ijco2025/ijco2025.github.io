@@ -2,7 +2,7 @@
 
 Reconstruction of the `ijco2025.ctfd.io` scoreboard and team pages, rebuilt from screenshots published on Instagram on 30 July 2026 after the original CTFd instance went offline.
 
-Team **T04** finished **5th** with **1010 points**. The official SIMCC results list the same team number for Eldar Hamidov (Azerbaijan). Other teams stay in the scoreboard and in the score graph — the curves were traced from the screenshot itself, not invented.
+Team **T04** finished **5th** with **1010 points**. The official SIMCC results list the same team number for Eldar Hamidov (Azerbaijan). Places 1–7 come from the screenshot itself; places 8–18 are extrapolated from the traced curves and labelled as estimates wherever they appear.
 
 Live site: **https://ijco2025.github.io/**
 
@@ -11,7 +11,8 @@ This is a reconstruction, not the original site. It is not affiliated with SIMCC
 ## Build
 
 ```sh
-python data/merge_tracks.py   # only when data/tracks.json changes
+python data/merge_tracks.py      # only when data/tracks.json changes
+python data/estimate_finals.py   # only when the curves or places 1-7 change
 python build_site.py
 ```
 
@@ -34,6 +35,8 @@ Working files (kept local, not published):
 - `data/tracks.json` — per-team curve points traced from the screenshot, fragment by fragment
 - `data/merge_tracks.py` — turns those fragments into one curve per team (run it before `build_site.py` whenever `tracks.json` changes); it groups the points into narrow x-bins, splits each bin into candidate branches and follows one branch with momentum, so an occluded stretch becomes a straight bridge instead of a doubled or spiked line
 - `data/chart_tracks.json` — the merged curves that `build_site.py` draws
+- `data/estimate_finals.py` — extrapolates places 8–18 from those curves and writes `data/estimates.json`
+- `data/estimates.json` — the extrapolated places, scores and dashed tails
 - `reference/` — the published screenshots used as the source
 - `shots/` — verification renders
 
@@ -42,8 +45,8 @@ Working files (kept local, not published):
 | Field | Source |
 |---|---|
 | Places 1–7 and their scores | the published scoreboard screenshot |
-| Places 8–18 | not visible in the screenshot → shown as `—` |
-| Score graph curves | traced from the screenshot pixels |
+| Places 8–18 | not visible in the screenshot → extrapolated from each team’s curve along the leaders’ progress profile, drawn as dashed tails and labelled as estimates |
+| Score graph solid curves | traced from the screenshot pixels |
 | T04 member scores | the published screenshot of `/teams/5` |
 | Other member scores | never captured → shown as `—` |
 | Members, countries, individual awards | official results spreadsheet |

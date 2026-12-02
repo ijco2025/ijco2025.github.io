@@ -41,6 +41,7 @@ main.wrap{max-width:1020px;margin:0 auto;padding:18px 20px 34px}
 #chart .line{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 #chart .pt{stroke:#12151a;stroke-width:1.4}
 #chart .hit{fill:none;stroke:transparent;stroke-width:15;pointer-events:stroke;cursor:pointer}
+#chart .tail{fill:none;stroke-width:4;stroke-dasharray:9 13;stroke-linecap:round;opacity:.75}
 #chart .track{transition:opacity .18s ease,filter .18s ease}
 #chart.has-sel .track:not(.sel){opacity:.12;filter:grayscale(1) blur(1.2px)}
 #chart.has-sel .track.sel{filter:drop-shadow(0 0 4px rgba(255,255,255,.35))}
@@ -64,6 +65,8 @@ main.wrap{max-width:1020px;margin:0 auto;padding:18px 20px 34px}
 .legend .pager button:disabled{opacity:.28;cursor:default}
 .legend .item.hide{display:none}
 table.scoreboard{width:100%;border-collapse:separate;border-spacing:0 3px;margin:24px 0 0}
+.scoreboard td.est,.list-table td.est{color:#cfd4da}
+.table-note{margin:18px auto 0;max-width:1000px;line-height:1.6}
 .scoreboard th{text-align:left;padding:8px 26px 12px;font-size:15px;font-weight:600;color:#f0f2f5}
 .scoreboard td{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 26px;font-size:19px;color:var(--text)}
 .scoreboard td:first-child{border-left:1px solid var(--line);border-radius:7px 0 0 7px}

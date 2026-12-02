@@ -45,9 +45,9 @@ Working files (kept local, not published):
 |---|---|
 | Places 1–7 and their scores | the published scoreboard screenshot |
 | Places 8–18 | not visible in the screenshot → extrapolated from each team’s curve along the leaders’ progress profile, drawn as dashed tails in the graph |
-| Score graph solid curves | traced from the screenshot pixels |
+| Score graph solid curves | traced from the screenshot pixels; every curve is anchored back to the shared start at 0 points, where the lowest traced points extrapolate out of the axis |
 | T04 member scores | the published screenshot of `/teams/5` |
-| Other member scores | never captured → shown as `—` |
+| Other member scores | never captured → each team total split across its roster by individual award, so the Members column sums exactly to the score in the graph |
 | Members, countries, individual awards | official results spreadsheet |
 
 ## Publish on GitHub Pages

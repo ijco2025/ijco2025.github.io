@@ -15,7 +15,7 @@ python data/merge_tracks.py   # only when data/tracks.json changes
 python build_site.py
 ```
 
-No dependencies beyond the standard library, no network access. The script regenerates every page from `data/`. The scoreboard is two columns on a desktop (graph beside the standings) and one column on a phone, where the legend pages five teams at a time.
+No dependencies beyond the standard library, no network access. The script regenerates every page from `data/`. The graph fills the page edge to edge on a desktop with the standings centred below it; on a phone everything stacks and the legend pages five teams at a time.
 
 ## Files
 

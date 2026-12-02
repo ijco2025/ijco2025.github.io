@@ -116,11 +116,10 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
 .school{color:#c3c9d1}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 @media (min-width:1100px){
-  main.wrap{max-width:1340px;padding:22px 28px 40px}
-  .board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr);gap:28px;align-items:start}
-  .board .chart-card{position:sticky;top:16px}
-  .board table.scoreboard{margin-top:0}
+  main.wrap{max-width:1560px;padding:22px 30px 44px}
+  .chart-card{padding:14px 18px 6px}
   .scoreboard thead th{position:sticky;top:0;background:var(--bg);z-index:2;padding-bottom:10px}
+  table.scoreboard{max-width:880px;margin:26px auto 0}
   .scoreboard td{padding:11px 20px;font-size:16px}
   .scoreboard th{padding:6px 20px 10px;font-size:13px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}
   .scoreboard th:nth-child(1),.scoreboard td:nth-child(1){width:22%}
@@ -145,6 +144,15 @@ h2{font-size:27px;font-weight:400;margin:0 0 18px}
   body.menu-open .links a{padding:9px 0;font-size:15px}
   main.wrap{padding:12px 12px 28px}
   .chart-card{padding:6px 6px 2px;border-radius:8px}
+  /* the plot box is wide, so on a phone every mark is drawn in larger user
+     units to land on the same pixel size the narrow layout had */
+  #chart .axis{font-size:32px}
+  #chart .grid,#chart .tick{stroke-width:2}
+  #chart .line{stroke-width:8}
+  #chart .pt{r:13px;stroke-width:2}
+  #chart .pt-in{r:6.4px}
+  #tip .box{x:-60px;width:120px;height:44px}
+  #tip text{font-size:26px}
   .legend{gap:8px;padding:4px 2px 8px}
   .legend .items{gap:9px}
   .legend .item{font-size:11.5px;gap:5px}

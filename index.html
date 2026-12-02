@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Unofficial reconstruction of the IJCO 2025 CTFd scoreboard from a screenshot. Team T04 finished 5th with 1010 points.">
+<title>IJCO 2025 — Scoreboard</title>
+<style>
+  :root {
+    --bg: #191c20;
+    --panel: #22262c;
+    --panel-2: #20242a;
+    --line: #343a42;
+    --text: #e8eaed;
+    --muted: #9aa1ab;
+    --accent: #ef6c5a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .notice {
+    background: #2a2418;
+    color: #e8c98a;
+    border-bottom: 1px solid #4a3f27;
+    padding: 10px 16px;
+    font-size: 13px;
+    text-align: center;
+  }
+  .notice a { color: #f0d9a8; }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--line);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  header h1 { margin: 0; font-size: 28px; font-weight: 500; letter-spacing: .3px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 13px;
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .badge strong { color: var(--accent); font-weight: 600; }
+  .menu {
+    width: 44px; height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--panel);
+    display: grid;
+    place-content: center;
+    gap: 4px;
+  }
+  .menu i { display: block; width: 18px; height: 2px; background: var(--text); }
+  .nav { display: flex; align-items: center; gap: 22px; padding: 14px 24px; background: #14171b; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .nav .brand { color: var(--text); font-weight: 600; text-decoration: none; }
+  .nav a { color: var(--muted); text-decoration: none; }
+  .nav a:hover { color: var(--text); }
+  .nav .right { margin-left: auto; display: flex; gap: 18px; align-items: center; color: var(--muted); }
+  td.team a { color: #6ea8e8; text-decoration: none; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 24px; }
+  .chart-wrap { padding: 18px 18px 4px; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 4px 24px 20px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend b { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 15px 22px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: 14px; }
+  td.team { color: #6ea8e8; font-variant-numeric: tabular-nums; }
+  td.score { font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  tr.me { background: #23201d; box-shadow: inset 3px 0 0 var(--accent); }
+  tr.me td.place { color: var(--accent); font-weight: 700; }
+  .tag { font-size: 11px; color: var(--accent); margin-left: 8px; border: 1px solid var(--accent); border-radius: 4px; padding: 1px 5px; }
+  .sources { padding: 20px 24px; color: var(--muted); font-size: 13px; }
+  .sources a { color: #6ea8e8; }
+  .sources ul { margin: 8px 0 0; padding-left: 18px; }
+  footer { text-align: center; color: #6f7680; font-size: 12px; padding: 8px 24px 40px; }
+  @media (max-width: 640px) {
+    header { padding: 14px 16px; }
+    header h1 { font-size: 21px; }
+    main { padding: 14px; }
+    th, td { padding: 12px 14px; }
+    .badge { display: none; }
+    .nav { padding: 10px 14px; gap: 14px; overflow-x: auto; }
+    .nav .right { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="notice">
+  Unofficial reconstruction from a screenshot — not affiliated with SIMCC, NUS, NCL or CTFd.
+  Original results: <a href="https://steamahead.simcc.org/ijco-results/" target="_blank" rel="noopener">SIMCC / STEAM AHEAD</a>
+</div>
+
+<nav class="nav">
+  <a class="brand" href="index.html">IJCO 2025</a>
+  <a href="#">Users</a>
+  <a href="#">Teams</a>
+  <a href="index.html">Scoreboard</a>
+  <a href="#">Challenges</a>
+  <div class="right"><span>Notifications</span><span>Team</span><span>Profile</span><span>Settings</span><span>A+</span><span>◐</span></div>
+</nav>
+
+<header>
+  <h1>IJCO 2025</h1>
+  <div class="badge">Team <strong>T04</strong> · 5th place · 1010 pts</div>
+  <div class="menu" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="chart-wrap">
+      <svg id="chart" viewBox="0 0 900 460" role="img" aria-label="IJCO 2025 score progression chart"></svg>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Place</th><th>فريق</th><th>نتيجة</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="place">1</td><td class="team">T18</td><td class="score">1120</td></tr>
+          <tr><td class="place">2</td><td class="team">T16</td><td class="score">1110</td></tr>
+          <tr><td class="place">3</td><td class="team">T01</td><td class="score">1060</td></tr>
+          <tr><td class="place">4</td><td class="team">T03</td><td class="score">1040</td></tr>
+          <tr class="me"><td class="place">5</td><td class="team"><a href="team.html">T04</a><span class="tag">your team</span></td><td class="score">1010</td></tr>
+          <tr><td class="place">6</td><td class="team">T12</td><td class="score">990</td></tr>
+          <tr><td class="place">7</td><td class="team">T07</td><td class="score">980</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel sources">
+    <strong>Sources</strong>
+    <ul>
+      <li>Screenshot of the original <em>ijco2025.ctfd.io/scoreboard</em> page, published <a href="https://www.instagram.com/p/DbacM5oDAUe/" target="_blank" rel="noopener">here</a>.</li>
+      <li>Official IJCO 2025 results (Excel): <a href="https://steamahead.simcc.org/wp-content/uploads/2025/12/2025-IJCO-R2-Results-Updated.xlsx" target="_blank" rel="noopener">2025-IJCO-R2-Results-Updated.xlsx</a> — lists ELDAR HAMIDOV, Azerbaijan, team T04.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>Rebuilt from a screenshot in December 2026 · Static, offline-friendly, no trackers</footer>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('chart');
+const legend = document.getElementById('legend');
+
+const X0 = 74, X1 = 858, Y0 = 34, Y1 = 392;
+const MAX_SCORE = 1000;
+const x = t => X0 + (t / 190) * (X1 - X0);
+const y = s => Y1 - (s / MAX_SCORE) * (Y1 - Y0);
+
+const series = [
+  { name: 'T18', color: '#df4b4b', pts: [[0.0,10],[6.4,201],[11.8,392],[16.4,506],[20.9,611],[26.4,721],[31.8,721],[37.3,697],[46.4,678],[55.5,697],[66.4,707],[77.3,707],[88.2,731],[99.1,755],[110.0,745],[120.9,745],[131.8,793],[142.7,831],[153.6,898],[160.9,869]] },
+  { name: 'T16', color: '#3a6ed8', pts: [[0.0,29],[10.0,172],[19.1,258],[28.2,315],[37.3,373],[46.4,430],[55.5,468],[64.5,497],[73.6,506],[82.7,506],[91.8,564],[100.9,621],[110.0,669],[119.1,697],[128.2,812],[137.3,869],[146.4,908],[155.5,927]] },
+  { name: 'T01', color: '#8a4fd0', pts: [[0.0,19],[8.2,153],[17.3,258],[26.4,334],[35.5,392],[44.5,439],[53.6,478],[62.7,516],[71.8,554],[80.9,592],[90.0,630],[99.1,669],[108.2,707],[117.3,745],[126.4,793],[135.5,841],[144.5,888],[153.6,917]] },
+  { name: 'T08', color: '#e0559e', pts: [[0.0,14],[6.4,162],[13.6,315],[20.9,411],[28.2,487],[37.3,535],[46.4,573],[55.5,602],[64.5,611],[73.6,640],[82.7,650],[91.8,669],[100.9,688],[110.0,716],[119.1,745],[128.2,774],[137.3,812],[146.4,850],[155.5,888],[164.5,917]] },
+  { name: 'T04', color: '#e26450', pts: [[0.0,5],[3.6,143],[8.2,315],[13.6,449],[19.1,564],[24.5,650],[31.8,740],[39.1,802],[53.6,817],[68.2,802],[86.4,931]], tip: true },
+  { name: 'T03', color: '#6fc033', pts: [[0.0,5],[6.4,201],[11.8,315],[17.3,392],[22.7,439],[28.2,478],[33.6,506],[40.9,516],[48.2,525],[55.5,535],[64.5,554],[73.6,573],[82.7,583],[91.8,602],[100.9,621],[110.0,640],[119.1,669],[128.2,697],[137.3,745],[146.4,774],[155.5,793],[164.5,841],[173.6,879],[182.7,898]] },
+  { name: 'T12', color: '#c9c93c', pts: [[0.0,10],[4.5,172],[10.0,315],[15.5,449],[20.9,525],[26.4,583],[31.8,621],[37.3,697],[42.7,745],[50.0,755],[57.3,774],[64.5,774],[71.8,745],[79.1,764],[86.4,802],[93.6,822],[100.9,841],[108.2,860],[115.5,888],[122.7,908]] },
+  { name: 'T05', color: '#45bfa0', pts: [[0.0,10],[8.2,124],[17.3,229],[26.4,306],[35.5,363],[44.5,411],[53.6,449],[62.7,487],[71.8,516],[80.9,535],[90.0,554],[99.1,573],[108.2,592],[117.3,611],[126.4,630],[135.5,650],[144.5,669],[153.6,688]] }
+];
+
+function el(tag, attrs) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+}
+
+[0, 200, 400, 600, 800].forEach(v => {
+  svg.appendChild(el('line', { x1: X0, x2: X1, y1: y(v), y2: y(v), stroke: '#464d56', 'stroke-width': 1 }));
+  const label = el('text', { x: X0 - 12, y: y(v) + 5, fill: '#aab1ba', 'font-size': 16, 'text-anchor': 'end' });
+  label.textContent = v;
+  svg.appendChild(label);
+});
+
+[{t:15,l:'14:00'},{t:45,l:'14:30'},{t:75,l:'15:00'},{t:105,l:'15:30'},{t:135,l:'16:00'},{t:165,l:'16:30'}].forEach(m => {
+  const px = x(m.t);
+  svg.appendChild(el('line', { x1: px, x2: px, y1: Y0, y2: Y1, stroke: '#252a30', 'stroke-width': 1 }));
+  const label = el('text', { x: px, y: Y1 + 28, fill: '#aab1ba', 'font-size': 15, 'text-anchor': 'middle' });
+  label.textContent = m.l;
+  svg.appendChild(label);
+});
+
+const extras = [
+  { color: '#cf4a4a', pts: [[22.9,708],[28.4,705],[33.8,693],[39.3,743],[44.7,770],[50.2,797],[55.6,818],[61.1,813],[66.5,810],[80.7,811],[86.2,846],[91.6,856],[97.1,869],[102.5,882],[111.3,903],[116.7,916]] },
+  { color: '#c94a5a', pts: [[38.2,692],[72.0,688],[109.1,715],[120.0,715],[130.9,717],[148.4,705],[160.4,745]] },
+  { color: '#67b83a', pts: [[22.9,573],[28.4,615],[38.2,619],[49.1,616],[60.0,611],[76.4,612],[96.0,618],[117.8,637],[176.7,643]] },
+  { color: '#d4559c', pts: [[21.8,673],[39.3,704],[75.3,696],[85.1,708],[101.5,701],[114.5,706],[129.8,711],[138.5,712]] },
+  { color: '#3a70d8', pts: [[66.5,468],[75.3,477],[84.0,484],[92.7,490],[101.5,496],[110.2,502],[118.9,508],[127.6,565],[136.4,627]] },
+  { color: '#8a50d0', pts: [[103.6,653],[112.4,669],[121.1,687],[130.9,699],[140.7,715]] },
+  { color: '#d8cf3c', pts: [[70.9,794],[78.5,804],[86.2,786],[94.9,784]] },
+  { color: '#6fc033', pts: [[98.2,787],[102.5,809],[103.6,836],[161.5,827],[173.5,879],[182.7,898]] }
+];
+
+extras.forEach(s => {
+  const d = s.pts.map(p => x(p[0]) + ',' + y(p[1])).join(' ');
+  svg.appendChild(el('polyline', { points: d, fill: 'none', stroke: s.color, 'stroke-width': 1.7, opacity: 0.75, 'stroke-linejoin': 'round' }));
+});
+
+series.forEach(s => {
+  const d = s.pts.map(p => x(p[0]) + ',' + y(p[1])).join(' ');
+  svg.appendChild(el('polyline', { points: d, fill: 'none', stroke: s.color, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+  s.pts.forEach(p => {
+    svg.appendChild(el('circle', { cx: x(p[0]), cy: y(p[1]), r: 3.2, fill: s.color, stroke: '#1a1e23', 'stroke-width': 1 }));
+  });
+
+  const item = document.createElement('span');
+  const dot = document.createElement('b');
+  dot.style.background = s.color;
+  item.appendChild(dot);
+  item.appendChild(document.createTextNode(s.name));
+  legend.appendChild(item);
+});
+
+const tipPoint = series.find(s => s.tip).pts[8];
+const tx = x(tipPoint[0]), ty = y(tipPoint[1]);
+svg.appendChild(el('rect', { x: tx - 21, y: ty - 32, width: 42, height: 20, rx: 3, fill: '#2b3138', stroke: '#565e68' }));
+const tip = el('text', { x: tx, y: ty - 17, fill: '#dfe3e8', 'font-size': 13, 'text-anchor': 'middle' });
+tip.textContent = 'T04';
+svg.appendChild(tip);
+</script>
+</body>
+</html>
